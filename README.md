@@ -1,16 +1,64 @@
-# React + Vite
+# Jorge Niño — Portafolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portafolio personal construido con **Nuxt 4** (Vue 3 + TypeScript + Tailwind CSS 4), generado como **sitio estático (SSG)** con internacionalización **español/inglés** mediante `@nuxtjs/i18n`.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Tecnología | Uso |
+|---|---|
+| [Nuxt 4](https://nuxt.com) | Framework Vue 3 con SSG |
+| [Vue 3](https://vuejs.org) | Composición de UI |
+| [TypeScript](https://www.typescriptlang.org) | Tipado |
+| [Tailwind CSS 4](https://tailwindcss.com) | Estilos (`@tailwindcss/vite`) |
+| [@nuxtjs/i18n](https://i18n.nuxtjs.org) | Español / Inglés |
+| [@nuxtjs/sitemap](https://nuxtseo.com/nuxt-sitemap) | SEO / sitemap.xml |
+| [lucide-vue-next](https://lucide.dev) | Iconos |
+| [@emailjs/browser](https://www.emailjs.com) | Formulario de contacto |
 
-## React Compiler
+## Estructura
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+├── app.vue                  # Entry point
+├── nuxt.config.ts           # Configuración (SSG, i18n, SEO, Tailwind)
+├── assets/css/main.css      # Tailwind 4 + tema + animaciones custom
+├── i18n/locales/            # es.json / en.json (traducciones)
+├── components/              # Button, AnimatedBorderButton, LanguageSelector, Navbar, Footer
+├── layouts/default.vue      # Layout principal (Navbar + contenido + Footer)
+├── sections/                # Hero, About, Projects, Experience, Testimonials, Contact
+├── pages/index.vue          # Página principal (una sola página con anclas)
+├── composables/             # Lógica reutilizable
+└── public/                  # Assets estáticos (imágenes, CVs, brand)
+```
 
-## Expanding the ESLint configuration
+## Scripts
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+pnpm dev        # Servidor de desarrollo con HMR
+pnpm build      # Build de producción (server)
+pnpm generate   # Genera sitio estático en .output/public (SSG)
+pnpm preview    # Sirve el build generado
+pnpm typecheck  # Verificación de tipos con vue-tsc
+```
+
+## Variables de entorno
+
+El formulario de contacto usa [EmailJS](https://www.emailjs.com). Crea un archivo `.env`:
+
+```env
+NUXT_PUBLIC_EMAILJS_SERVICE_ID=tu_service_id
+NUXT_PUBLIC_EMAILJS_TEMPLATE_ID=tu_template_id
+NUXT_PUBLIC_EMAILJS_PUBLIC_KEY=tu_public_key
+```
+
+## Deploy
+
+El sitio se genera como HTML estático en `.output/public` (cualquier hosting estático sirve: GitHub Pages, Vercel, Netlify, Cloudflare Pages).
+
+Antes de desplegar, actualiza `site.url` en `nuxt.config.ts` con la URL final.
+
+## Idioma
+
+- `/` → Español (locale por defecto)
+- `/en` → Inglés
+
+El selector de idioma en el navbar cambia entre ambos. `detectBrowserLanguage` está desactivado a propósito: el idioma lo elige el usuario, no el navegador.
