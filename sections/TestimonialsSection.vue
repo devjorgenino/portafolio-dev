@@ -57,7 +57,7 @@ function onCarouselKeydown(e: KeyboardEvent) {
   <section
     id="testimonials"
     class="relative overflow-hidden py-24 sm:py-32"
-    aria-label="Testimonios"
+    :aria-label="t('testimonials.label')"
   >
     <div
       class="pointer-events-none absolute inset-0 overflow-hidden"
@@ -82,7 +82,7 @@ function onCarouselKeydown(e: KeyboardEvent) {
           class="card-surface-strong relative p-8 sm:p-12"
           role="region"
           aria-roledescription="carousel"
-          aria-label="Testimonios"
+          :aria-label="t('testimonials.label')"
           tabindex="0"
           @keydown="onCarouselKeydown"
         >

@@ -19,18 +19,21 @@ export default defineNuxtConfig({
 
   i18n: {
     locales: [
-      { code: "es", name: "Español", file: "es.json" },
-      { code: "en", name: "English", file: "en.json" },
+      { code: "es", name: "Español", file: "es.json", language: "es" },
+      { code: "en", name: "English", file: "en.json", language: "en" },
     ],
     langDir: "locales",
     defaultLocale: "es",
     strategy: "prefix_except_default",
     detectBrowserLanguage: false,
+    baseUrl: "https://devjorgenino.github.io",
   },
 
   site: {
-    // TODO: set real URL after deploy
     url: "https://devjorgenino.github.io",
+    name: "Jorge Niño — Senior Frontend Engineer",
+    description:
+      "Portafolio de Jorge Niño, Senior Frontend Engineer especializado en React, Next.js y TypeScript. Arquitectura de software escalable, sistemas de diseño y reducción de costos con IA.",
   },
 
   css: ["~/assets/css/main.css"],
@@ -38,14 +41,26 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: "es" },
-      title: "Jorge Niño — Frontend Engineer",
+      title: "Jorge Niño — Senior Frontend Engineer | React, Next.js y TypeScript",
       meta: [
         {
           name: "description",
           content:
-            "Jorge Niño — Frontend engineer especializado en React, Next.js y TypeScript. Construyo experiencias digitales escalables, rápidas y con diseño de producto.",
+            "Senior Frontend Engineer en React, Next.js y TypeScript. Arquitectura de software escalable, sistemas de diseño y -80% en costos con IA. Remoto, disponible.",
         },
+        {
+          name: "keywords",
+          content:
+            "jorge niño, frontend engineer, senior frontend developer, react developer, next.js developer, typescript, arquitectura de software, sistemas escalables, design system, frontend remoto, desarrollador frontend venezuela, reducción de costos con IA",
+        },
+        { name: "author", content: "Jorge Niño" },
+        { name: "robots", content: "index, follow, max-image-preview:large" },
         { name: "theme-color", content: "#0a0a0a" },
+        { property: "og:type", content: "website" },
+        { property: "og:site_name", content: "Jorge Niño — Frontend Engineer" },
+        { property: "og:locale", content: "es_VE" },
+        { property: "og:locale:alternate", content: "en_US" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
       link: [
         { rel: "icon", type: "image/svg+xml", href: "/brand/favicon-light.svg" },

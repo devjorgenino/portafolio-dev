@@ -52,7 +52,7 @@ function backToTop() {
           <a
             :href="brandHref"
             class="font-display text-5xl font-bold tracking-tight text-fg transition-colors hover:text-acid sm:text-7xl"
-            aria-label="Jorge Niño — inicio"
+            :aria-label="t('a11y.brand')"
           >
             JN<span class="text-acid">.</span>
           </a>
@@ -60,7 +60,7 @@ function backToTop() {
 
         <!-- Links + socials -->
         <div class="flex flex-col gap-8 sm:flex-row sm:items-center sm:gap-12" data-reveal>
-          <nav aria-label="Footer">
+          <nav :aria-label="t('a11y.footerNav')">
             <ul class="flex flex-wrap gap-x-7 gap-y-3">
               <li v-for="link in footerLinks" :key="link.href">
                 <a

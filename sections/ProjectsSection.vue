@@ -13,7 +13,7 @@ const projects = computed(() => tm("projects.items") as unknown as ProjectItem[]
   <section
     id="projects"
     class="relative overflow-hidden py-24 sm:py-32"
-    aria-label="Proyectos"
+    :aria-label="t('projects.label')"
   >
     <div
       class="pointer-events-none absolute inset-0 overflow-hidden"

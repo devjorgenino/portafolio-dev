@@ -20,7 +20,8 @@ export interface ExperienceItem {
   period: string;
   role: string;
   company: string;
-  description: string;
+  summary?: string;
+  bullets: string[];
   technologies: string[];
   current?: boolean;
 }

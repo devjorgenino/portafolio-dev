@@ -74,7 +74,7 @@ onUnmounted(() => {
         <a
           :href="brandHref"
           class="font-display text-xl font-bold tracking-tight text-fg transition-colors hover:text-acid"
-          aria-label="Jorge Niño — inicio"
+          :aria-label="t('a11y.brand')"
         >
           JN<span class="text-acid">.</span>
         </a>
@@ -104,7 +104,7 @@ onUnmounted(() => {
           class="grid h-11 w-11 place-items-center rounded-pill text-fg transition-colors hover:bg-white/[0.06] md:hidden"
           :aria-expanded="isMobileMenuOpen"
           aria-controls="mobile-menu"
-          aria-label="Menú"
+          :aria-label="t('a11y.menu')"
           @click="toggleMenu"
         >
           <X v-if="isMobileMenuOpen" :size="22" />

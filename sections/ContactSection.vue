@@ -31,7 +31,7 @@ const infoIcons = [Mail, Phone, MapPin];
   <section
     id="contact"
     class="relative overflow-hidden py-24 sm:py-32"
-    aria-label="Contacto"
+    :aria-label="t('contact.label')"
   >
     <div
       class="pointer-events-none absolute inset-0 overflow-hidden"

@@ -11,13 +11,56 @@ const headline = computed(
 const experiences = computed(
   () => tm("experience.items") as unknown as ExperienceItem[]
 );
+
+interface TextSegment {
+  text: string;
+  isNumber: boolean;
+}
+
+const NUM = String.raw`\d+(?:[.,]\d+)?`;
+const UNIT = String.raw`(?:%|\+|ms|s|MB|KB)`;
+// Before → after result ranges: "82% a 93%", "4.2s a 1.8s", "45 a 8 minutos",
+// "8 a 3 por release", "62 to 85"
+const RANGE = String.raw`${NUM}${UNIT}?\s*(?:a|to)\s*${NUM}${UNIT}?(?:\s*(?:por|per)\s+release|\s+(?:minutos|minutes|días|dias|days|puntos|points))?`;
+// Dollar savings: $50K+
+const DOLLAR = String.raw`\$\d+(?:[.,]\d+)?[KM]?\+?`;
+// Result metrics: percentages, growth counts, times and sizes
+// (-80%, 150+, 99.5%, 2,000+, 4.2s, 800ms, 2.1MB, 950KB)
+const METRIC = String.raw`[+-]?\d+(?:[.,]\d+)?(?:%|\+|ms|s|MB|KB)`;
+// "10 puntos" / "10 points" (cart abandonment drop)
+const POINTS = String.raw`\d+\s+(?:puntos|points)`;
+
+// Highlights ONLY result metrics. Context numbers (team size, # of
+// integrations, countries, sprints, features…) are intentionally left plain.
+const RESULT_RE = new RegExp(
+  `(?<![\d:.])(${RANGE}|${DOLLAR}|${METRIC}|${POINTS})`,
+  "g"
+);
+
+function highlightResults(text: string): TextSegment[] {
+  const segments: TextSegment[] = [];
+  let lastIndex = 0;
+  RESULT_RE.lastIndex = 0;
+  let match: RegExpExecArray | null;
+  while ((match = RESULT_RE.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      segments.push({ text: text.slice(lastIndex, match.index), isNumber: false });
+    }
+    segments.push({ text: match[0], isNumber: true });
+    lastIndex = match.index + match[0].length;
+  }
+  if (lastIndex < text.length) {
+    segments.push({ text: text.slice(lastIndex), isNumber: false });
+  }
+  return segments;
+}
 </script>
 
 <template>
   <section
     id="experience"
     class="relative overflow-hidden py-24 sm:py-32"
-    aria-label="Experiencia"
+    :aria-label="t('experience.label')"
   >
     <div
       class="pointer-events-none absolute inset-0 overflow-hidden"
@@ -84,9 +127,36 @@ const experiences = computed(
                 </div>
               </div>
 
-              <p class="mt-4 text-sm leading-relaxed text-muted">
-                {{ exp.description }}
+              <p
+                v-if="exp.summary"
+                class="mt-4 text-sm font-medium leading-relaxed text-fg/90 sm:text-base"
+              >
+                {{ exp.summary }}
               </p>
+
+              <ul class="mt-4 space-y-3">
+                <li
+                  v-for="(bullet, bulletIdx) in exp.bullets"
+                  :key="bulletIdx"
+                  class="flex gap-3 text-sm leading-relaxed text-muted"
+                >
+                  <span
+                    class="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-acid"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    <template
+                      v-for="(seg, segIdx) in highlightResults(bullet)"
+                      :key="segIdx"
+                    >
+                      <span v-if="seg.isNumber" class="font-semibold text-acid">
+                        {{ seg.text }}
+                      </span>
+                      <template v-else>{{ seg.text }}</template>
+                    </template>
+                  </span>
+                </li>
+              </ul>
 
               <div class="mt-5 flex flex-wrap gap-2">
                 <span

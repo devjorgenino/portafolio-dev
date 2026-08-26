@@ -23,7 +23,7 @@ const icons = [Code2, Rocket, Users, Lightbulb];
   <section
     id="about"
     class="relative overflow-hidden py-24 sm:py-32"
-    aria-label="Sobre mí"
+    :aria-label="t('about.label')"
   >
     <div
       class="pointer-events-none absolute inset-0 overflow-hidden"
@@ -60,8 +60,8 @@ const icons = [Code2, Rocket, Users, Lightbulb];
                 Jorge Niño
               </p>
               <p class="label-mono text-faint">
-                <span class="text-acid">Frontend Engineer</span> · Product
-                Design · Design Systems
+                <span class="text-acid">Senior Frontend Engineer</span> · Software
+                Architecture · Design Systems
               </p>
               <p class="max-w-sm text-sm leading-relaxed text-muted">
                 {{ t("about.roleTag") }}
