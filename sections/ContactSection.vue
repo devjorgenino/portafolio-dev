@@ -9,7 +9,7 @@ const tm = useTm();
 const headline = computed(() => tm("contact.headline") as unknown as WordItem[]);
 
 const { formData, isLoading, errors, submitStatus, handleSubmit, clearFieldError } =
-  useEmailJs();
+  useContactForm();
 
 const contactInfo = computed(() => {
   const items = tm("contact.contactInfo.items") as unknown as {
@@ -90,6 +90,19 @@ const infoIcons = [Mail, Phone, MapPin];
         <!-- Form column -->
         <div class="card-surface p-6 sm:p-8" data-reveal>
           <form class="space-y-5" @submit="handleSubmit" novalidate>
+            <!-- Honeypot field — invisible to humans, traps bots that auto-fill all fields -->
+            <div aria-hidden="true" class="absolute left-[-9999px] h-0 overflow-hidden opacity-0" style="pointer-events: none;">
+              <label for="contact-website">Website</label>
+              <input
+                id="contact-website"
+                v-model="formData.website"
+                type="text"
+                name="website"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+              />
+            </div>
             <div class="grid gap-5 sm:grid-cols-2">
               <div>
                 <label for="contact-name" class="label-mono mb-2 block text-muted">

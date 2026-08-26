@@ -33,6 +33,10 @@ dist-ssr
 .cache
 *.tsbuildinfo
 
+# Vercel build output (nitro preset: vercel)
+.vercel
+.pnpm-store
+
 # AI agent skills (installed via autoskills) — local only
 .agents/skills/
 skills-lock.json

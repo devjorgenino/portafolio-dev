@@ -13,7 +13,7 @@ Portafolio personal construido con **Nuxt 4** (Vue 3 + TypeScript + Tailwind CSS
 | [@nuxtjs/i18n](https://i18n.nuxtjs.org) | Español / Inglés |
 | [@nuxtjs/sitemap](https://nuxtseo.com/nuxt-sitemap) | SEO / sitemap.xml |
 | [lucide-vue-next](https://lucide.dev) | Iconos |
-| [@emailjs/browser](https://www.emailjs.com) | Formulario de contacto |
+| [Resend](https://resend.com) + Vercel Serverless Functions | Formulario de contacto |
 
 ## Estructura
 
@@ -26,7 +26,8 @@ Portafolio personal construido con **Nuxt 4** (Vue 3 + TypeScript + Tailwind CSS
 ├── layouts/default.vue      # Layout principal (Navbar + contenido + Footer)
 ├── sections/                # Hero, About, Projects, Experience, Testimonials, Contact
 ├── pages/index.vue          # Página principal (una sola página con anclas)
-├── composables/             # Lógica reutilizable
+├── composables/             # Lógica reutilizable (useContactForm)
+├── server/api/              # Serverless functions (proxy de correo → Resend)
 └── public/                  # Assets estáticos (imágenes, CVs, brand)
 ```
 
@@ -42,17 +43,39 @@ pnpm typecheck  # Verificación de tipos con vue-tsc
 
 ## Variables de entorno
 
-El formulario de contacto usa [EmailJS](https://www.emailjs.com). Crea un archivo `.env`:
+El formulario de contacto envía los mensajes a través de **Resend** mediante una función serverless (endpoint `/api/contact`). Copia el archivo `.env.example` como `.env`:
 
 ```env
-NUXT_PUBLIC_EMAILJS_SERVICE_ID=tu_service_id
-NUXT_PUBLIC_EMAILJS_TEMPLATE_ID=tu_template_id
-NUXT_PUBLIC_EMAILJS_PUBLIC_KEY=tu_public_key
+NUXT_RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxx
+NUXT_CONTACT_FROM_EMAIL=contacto@tudominio.com
+NUXT_CONTACT_TO_EMAIL=hola@tudominio.com
 ```
+
+Estas variables **nunca llegan al navegador** — solo existen en el servidor (Vercel).
+
+### Resend
+
+1. Crea una cuenta en [Resend](https://resend.com).
+2. Agrega y verifica un dominio (o usa `onboarding@resend.dev` solo para pruebas con límites).
+3. Crea una **API key** en `Settings → API Keys` y asígnala a la variable `NUXT_RESEND_API_KEY`.
+4. Asigna `NUXT_CONTACT_FROM_EMAIL` con la dirección verificada (ej. `contacto@tudominio.com`).
+5. Asigna `NUXT_CONTACT_TO_EMAIL` con tu dirección de correo (donde quieres recibir los mensajes).
+
+### En local
+
+```bash
+pnpm dev
+```
+
+El endpoint `/api/contact` está disponible en `http://localhost:3000/api/contact`.
 
 ## Deploy
 
-El sitio se genera como HTML estático en `.output/public` (cualquier hosting estático sirve: GitHub Pages, Vercel, Netlify, Cloudflare Pages).
+El sitio usa el preset `vercel` de Nitro: las páginas se prerenderizan como HTML estático y el endpoint `/api/contact` corre como **serverless function** en Vercel (donde vive la API key de Resend).
+
+1. Sube el repositorio a GitHub y conéctalo a [Vercel](https://vercel.com).
+2. En Vercel (project → Settings → Environment Variables) define las tres variables de entorno del `.env.example`.
+3. Despliega. Vercel detecta Nuxt automáticamente (`pnpm` por el `packageManager` del `package.json`).
 
 Antes de desplegar, actualiza `site.url` en `nuxt.config.ts` con la URL final.
 
