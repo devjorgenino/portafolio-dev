@@ -22,8 +22,8 @@ const contactInfo = computed(() => {
   }[];
   return items.map((item) => ({
     ...item,
-    value: item.value.replace(/\\@/g, "@"),
-    href: item.href.replace(/\\@/g, "@"),
+    value: String(item.value ?? "").replace(/\\@/g, "@"),
+    href: String(item.href ?? "").replace(/\\@/g, "@"),
   }));
 });
 </script>
