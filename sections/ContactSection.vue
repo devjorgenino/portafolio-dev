@@ -1,18 +1,15 @@
 <script setup lang="ts">
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Send,
-  CheckCircle,
-  AlertCircle,
-} from "lucide-vue-next";
+import { AlertCircle, CheckCircle, Mail, MapPin, Phone, Send } from "lucide-vue-next";
 import { useI18n } from "vue-i18n";
+import type { WordItem } from "~/types/content";
 
 const { t } = useI18n();
 const tm = useTm();
 
-const { formData, isLoading, submitStatus, handleSubmit } = useEmailJs();
+const headline = computed(() => tm("contact.headline") as unknown as WordItem[]);
+
+const { formData, isLoading, errors, submitStatus, handleSubmit, clearFieldError } =
+  useEmailJs();
 
 const contactInfo = computed(() => {
   const items = tm("contact.contactInfo.items") as unknown as {
@@ -26,158 +23,201 @@ const contactInfo = computed(() => {
     href: String(item.href ?? "").replace(/\\@/g, "@"),
   }));
 });
+
+const infoIcons = [Mail, Phone, MapPin];
 </script>
 
 <template>
-  <section id="contact" class="py-32 relative overflow-hidden">
-    <div class="absolute top-0 left-0 w-full h-full">
+  <section
+    id="contact"
+    class="relative overflow-hidden py-24 sm:py-32"
+    aria-label="Contacto"
+  >
+    <div
+      class="pointer-events-none absolute inset-0 overflow-hidden"
+      aria-hidden="true"
+    >
       <div
-        class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl"
-      />
-      <div
-        class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-highlight/5 rounded-full blur-3xl"
+        class="absolute -bottom-1/4 left-1/3 h-[700px] w-[700px] rounded-full"
+        style="background: radial-gradient(circle, rgba(232,176,75,0.04), transparent 60%)"
       />
     </div>
 
-    <div class="container mx-auto px-6 relative z-10">
-      <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span
-          class="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in"
-        >
-          {{ t("contact.title") }}
-        </span>
-        <h2
-          class="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground"
-        >
-          {{ t("contact.headline.0") }}
-          <span class="font-serif italic font-normal text-white">
-            {{ t("contact.headline.1") }}
-          </span>
-        </h2>
-        <p class="text-muted-foreground animate-fade-in animation-delay-200">
-          {{ t("contact.description") }}
-        </p>
-      </div>
+    <div class="container-site relative z-10">
+      <SectionHeading
+        index="05"
+        :label="t('contact.label')"
+        :headline="headline"
+        :description="t('contact.description')"
+      />
 
-      <div class="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-        <div
-          class="glass p-8 rounded-3xl border border-primary/30 animate-fade-in animation-delay-300"
-        >
-          <form class="space-y-6" @submit="handleSubmit">
-            <div>
-              <label for="name" class="block text-sm font-medium mb-2">
-                {{ t("contact.form.name") }}
-              </label>
-              <input
-                id="name"
-                type="text"
-                required
-                v-model="formData.name"
-                :placeholder="t('contact.form.placeholders.name') as string"
-                class="w-full px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
-              />
+      <div class="grid gap-10 lg:grid-cols-2 lg:gap-14">
+        <!-- Info column -->
+        <div class="space-y-6" data-reveal>
+          <div class="card-surface divide-y divide-line">
+            <a
+              v-for="(item, i) in contactInfo"
+              :key="i"
+              :href="item.href"
+              class="group flex items-center gap-4 p-5 transition-colors duration-300 hover:bg-white/[0.03]"
+            >
+              <span
+                class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-acid/20 bg-acid-soft text-acid transition-transform duration-300 group-hover:scale-105"
+              >
+                <component :is="infoIcons[i % infoIcons.length]" class="h-5 w-5" />
+              </span>
+              <span>
+                <span class="label-mono block text-faint">{{ item.label }}</span>
+                <span class="mt-0.5 block font-medium">{{ item.value }}</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Availability -->
+          <div class="card-surface-strong p-6">
+            <div class="flex items-center gap-3">
+              <span class="h-2.5 w-2.5 rounded-full bg-acid animate-pulse-dot" aria-hidden="true" />
+              <h3 class="font-display text-lg font-bold">
+                {{ t("contact.availability.status") }}
+              </h3>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              {{ t("contact.availability.description") }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Form column -->
+        <div class="card-surface p-6 sm:p-8" data-reveal>
+          <form class="space-y-5" @submit="handleSubmit" novalidate>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="contact-name" class="label-mono mb-2 block text-muted">
+                  {{ t("contact.form.name") }}
+                </label>
+                <input
+                  id="contact-name"
+                  v-model="formData.name"
+                  type="text"
+                  name="name"
+                  required
+                  autocomplete="name"
+                  :placeholder="t('contact.form.placeholders.name') as string"
+                  :aria-invalid="errors.name ? 'true' : undefined"
+                  :aria-describedby="errors.name ? 'contact-name-error' : undefined"
+                  class="w-full rounded-xl border bg-ink-2 px-4 py-3 text-sm text-fg outline-none transition-all placeholder:text-faint focus:ring-1 focus:ring-acid/40"
+                  :class="
+                    errors.name
+                      ? 'border-red-500/60 focus:border-red-500/70'
+                      : 'border-line focus:border-acid/60'
+                  "
+                  @input="clearFieldError('name')"
+                />
+                <p
+                  v-if="errors.name"
+                  id="contact-name-error"
+                  class="mt-1.5 text-xs text-red-400"
+                  role="alert"
+                >
+                  {{ errors.name }}
+                </p>
+              </div>
+
+              <div>
+                <label for="contact-email" class="label-mono mb-2 block text-muted">
+                  {{ t("contact.form.email") }}
+                </label>
+                <input
+                  id="contact-email"
+                  v-model="formData.email"
+                  type="email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  :placeholder="t('contact.form.placeholders.email') as string"
+                  :aria-invalid="errors.email ? 'true' : undefined"
+                  :aria-describedby="errors.email ? 'contact-email-error' : undefined"
+                  class="w-full rounded-xl border bg-ink-2 px-4 py-3 text-sm text-fg outline-none transition-all placeholder:text-faint focus:ring-1 focus:ring-acid/40"
+                  :class="
+                    errors.email
+                      ? 'border-red-500/60 focus:border-red-500/70'
+                      : 'border-line focus:border-acid/60'
+                  "
+                  @input="clearFieldError('email')"
+                />
+                <p
+                  v-if="errors.email"
+                  id="contact-email-error"
+                  class="mt-1.5 text-xs text-red-400"
+                  role="alert"
+                >
+                  {{ errors.email }}
+                </p>
+              </div>
             </div>
 
             <div>
-              <label for="email" class="block text-sm font-medium mb-2">
-                {{ t("contact.form.email") }}
-              </label>
-              <input
-                id="email"
-                type="email"
-                required
-                v-model="formData.email"
-                :placeholder="t('contact.form.placeholders.email') as string"
-                class="w-full px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
-              />
-            </div>
-
-            <div>
-              <label for="message" class="block text-sm font-medium mb-2">
+              <label for="contact-message" class="label-mono mb-2 block text-muted">
                 {{ t("contact.form.message") }}
               </label>
               <textarea
-                id="message"
-                rows="5"
-                required
+                id="contact-message"
                 v-model="formData.message"
+                name="message"
+                rows="6"
+                required
                 :placeholder="t('contact.form.placeholders.message') as string"
-                class="w-full px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none"
+                :aria-invalid="errors.message ? 'true' : undefined"
+                :aria-describedby="errors.message ? 'contact-message-error' : undefined"
+                class="w-full resize-none rounded-xl border bg-ink-2 px-4 py-3 text-sm text-fg outline-none transition-all placeholder:text-faint focus:ring-1 focus:ring-acid/40"
+                :class="
+                  errors.message
+                    ? 'border-red-500/60 focus:border-red-500/70'
+                    : 'border-line focus:border-acid/60'
+                "
+                @input="clearFieldError('message')"
               />
+              <p
+                v-if="errors.message"
+                id="contact-message-error"
+                class="mt-1.5 text-xs text-red-400"
+                role="alert"
+              >
+                {{ errors.message }}
+              </p>
             </div>
 
-            <Button class="w-full" type="submit" size="lg" :disabled="isLoading">
+            <Button class="w-full" type="submit" size="lg" :disabled="isLoading" :aria-busy="isLoading">
               <template v-if="isLoading">
+                <span class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-ink/30 border-t-ink" aria-hidden="true" />
                 {{ t("contact.form.sending") }}
               </template>
               <template v-else>
                 {{ t("contact.form.sendButton") }}
-                <Send class="w-5 h-5" />
+                <Send class="h-5 w-5" aria-hidden="true" />
               </template>
             </Button>
 
+            <!-- Status message -->
             <div
               v-if="submitStatus.type"
-              :class="[
-                'flex items-center gap-3 p-4 rounded-xl',
+              role="alert"
+              class="flex items-start gap-3 rounded-xl border p-4 text-sm"
+              :class="
                 submitStatus.type === 'success'
-                  ? 'bg-green-500/10 border border-green-500/20 text-green-400'
-                  : 'bg-red-500/10 border border-red-500/20 text-red-400',
-              ]"
+                  ? 'border-acid/30 bg-acid-soft text-acid'
+                  : 'border-red-500/30 bg-red-500/10 text-red-400'
+              "
             >
               <CheckCircle
                 v-if="submitStatus.type === 'success'"
-                class="w-5 h-5 flex-shrink-0"
+                class="mt-0.5 h-5 w-5 shrink-0"
+                aria-hidden="true"
               />
-              <AlertCircle v-else class="w-5 h-5 flex-shrink-0" />
-              <p class="text-sm">{{ submitStatus.message }}</p>
+              <AlertCircle v-else class="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+              <p>{{ submitStatus.message }}</p>
             </div>
           </form>
-        </div>
-
-        <!-- Contact Info -->
-        <div class="space-y-6 animate-fade-in animation-delay-400">
-          <div class="glass rounded-3xl p-8">
-            <h3 class="text-xl font-semibold mb-6">
-              {{ t("contact.contactInfo.title") }}
-            </h3>
-            <div class="space-y-4">
-              <a
-                v-for="(item, i) in contactInfo"
-                :key="i"
-                :href="item.href"
-                class="flex items-center gap-4 p-4 rounded-xl hover:bg-surface transition-colors group"
-              >
-                <div
-                  class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors"
-                >
-                  <Mail v-if="i === 0" class="w-5 h-5 text-primary" />
-                  <Phone v-else-if="i === 1" class="w-5 h-5 text-primary" />
-                  <MapPin v-else-if="i === 2" class="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <div class="text-sm text-muted-foreground">
-                    {{ item.label }}
-                  </div>
-                  <div class="font-medium">{{ item.value }}</div>
-                </div>
-              </a>
-            </div>
-          </div>
-
-          <!-- Availability Card -->
-          <div class="glass rounded-3xl p-8 border border-primary/30">
-            <div class="flex items-center gap-3 mb-4">
-              <span class="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-              <span class="font-medium">
-                {{ t("contact.availability.status") }}
-              </span>
-            </div>
-            <p class="text-muted-foreground text-sm">
-              {{ t("contact.availability.description") }}
-            </p>
-          </div>
         </div>
       </div>
     </div>

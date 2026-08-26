@@ -1,97 +1,148 @@
 <script setup lang="ts">
 import { Menu, X } from "lucide-vue-next";
-import { onMounted, onUnmounted, ref } from "vue";
+import { nextTick, onMounted, onUnmounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const tm = useTm();
-const navLinks = computed(
-  () => tm("navbar.links") as unknown as { href: string; label: string }[]
+const navLinks = computed(() => {
+  const raw = tm("navbar.links") as unknown as { href: string; label: string }[];
+  const prefix = locale.value === "es" ? "" : `/${locale.value}/`;
+  return raw.map((l) => ({
+    ...l,
+    href: l.href.startsWith("#") ? `${prefix}${l.href}` : l.href,
+  }));
+});
+const brandHref = computed(() =>
+  locale.value === "es" ? "#top" : `/${locale.value}/#top`
 );
 
 const isMobileMenuOpen = ref(false);
 const isScrolled = ref(false);
+const menuButton = ref<HTMLButtonElement | null>(null);
+const menuPanel = ref<HTMLElement | null>(null);
 
 function handleScroll() {
-  isScrolled.value = window.scrollY > 50;
+  isScrolled.value = window.scrollY > 24;
+}
+
+function toggleMenu() {
+  isMobileMenuOpen.value = !isMobileMenuOpen.value;
+  if (isMobileMenuOpen.value) {
+    nextTick(() =>
+      menuPanel.value?.querySelector<HTMLAnchorElement>("a")?.focus()
+    );
+  }
+}
+
+function closeMenu() {
+  isMobileMenuOpen.value = false;
+}
+
+function onKeydown(e: KeyboardEvent) {
+  if (e.key === "Escape" && isMobileMenuOpen.value) {
+    closeMenu();
+    menuButton.value?.focus();
+  }
 }
 
 function scrollToContact() {
   document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
 }
 
-onMounted(() => window.addEventListener("scroll", handleScroll));
-onUnmounted(() => window.removeEventListener("scroll", handleScroll));
+onMounted(() => {
+  window.addEventListener("scroll", handleScroll, { passive: true });
+  window.addEventListener("keydown", onKeydown);
+  handleScroll();
+});
+
+onUnmounted(() => {
+  window.removeEventListener("scroll", handleScroll);
+  window.removeEventListener("keydown", onKeydown);
+});
 </script>
 
 <template>
-  <header
-    :class="[
-      'fixed top-0 left-0 right-0 transition-all duration-500 z-50',
-      isScrolled ? 'glass-strong py-3' : 'bg-transparent py-5',
-    ]"
-  >
-    <nav class="container mx-auto px-6 flex items-center justify-between">
-      <a href="#" class="text-xl font-bold tracking-tight hover:text-primary">
-        JN<span class="text-primary">.</span>
-      </a>
-
-      <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-8">
+  <header class="fixed inset-x-0 top-3 z-50 px-4 sm:top-5 sm:px-6">
+    <nav
+      class="mx-auto max-w-4xl rounded-pill border border-line bg-ink/80 backdrop-blur-xl transition-all duration-500"
+      :class="isScrolled ? 'shadow-card' : ''"
+      aria-label="Main"
+    >
+      <div class="flex items-center justify-between gap-2 py-2.5 pl-5 pr-2.5 sm:py-2">
+        <!-- Brand -->
         <a
-          v-for="(link, index) in navLinks"
-          :key="index"
-          :href="link.href"
-          class="text-muted-foreground hover:text-foreground transition-colors"
+          :href="brandHref"
+          class="font-display text-xl font-bold tracking-tight text-fg transition-colors hover:text-acid"
+          aria-label="Jorge Niño — inicio"
         >
-          {{ link.label }}
+          JN<span class="text-acid">.</span>
         </a>
-      </nav>
 
-      <!-- CTA Button -->
-      <div class="hidden md:flex items-center gap-3">
-        <LanguageSelector />
-        <Button size="sm" @click="scrollToContact">
-          {{ t("navbar.contactButton") }}
-        </Button>
+        <!-- Desktop links -->
+        <div class="hidden items-center gap-1 md:flex">
+          <a
+            v-for="(link, index) in navLinks"
+            :key="index"
+            :href="link.href"
+            class="rounded-pill px-4 py-2 text-sm text-muted transition-colors duration-300 hover:bg-white/[0.05] hover:text-fg"
+          >
+            {{ link.label }}
+          </a>
+        </div>
+
+        <div class="hidden items-center gap-2 md:flex">
+          <LanguageSelector />
+          <Button size="sm" @click="scrollToContact">
+            {{ t("navbar.contactButton") }}
+          </Button>
+        </div>
+
+        <!-- Mobile toggle -->
+        <button
+          ref="menuButton"
+          class="grid h-11 w-11 place-items-center rounded-pill text-fg transition-colors hover:bg-white/[0.06] md:hidden"
+          :aria-expanded="isMobileMenuOpen"
+          aria-controls="mobile-menu"
+          aria-label="Menú"
+          @click="toggleMenu"
+        >
+          <X v-if="isMobileMenuOpen" :size="22" />
+          <Menu v-else :size="22" />
+        </button>
       </div>
 
-      <!-- Mobile Menu Button -->
-      <button
-        class="md:hidden p-2 text-foreground cursor-pointer"
-        @click="isMobileMenuOpen = !isMobileMenuOpen"
+      <!-- Mobile menu -->
+      <div
+        id="mobile-menu"
+        ref="menuPanel"
+        v-show="isMobileMenuOpen"
+        class="border-t border-line px-5 pb-5 pt-3 md:hidden"
       >
-        <X v-if="isMobileMenuOpen" :size="24" />
-        <Menu v-else :size="24" />
-      </button>
-    </nav>
-
-    <!-- Mobile Menu -->
-    <div v-if="isMobileMenuOpen" class="md:hidden glass-strong animate-fade-in">
-      <div class="container mx-auto px-6 py-6 flex flex-col gap-4">
-        <a
-          v-for="(link, index) in navLinks"
-          :key="index"
-          :href="link.href"
-          @click="isMobileMenuOpen = false"
-          class="text-lg text-muted-foreground hover:text-foreground py-2"
-        >
-          {{ link.label }}
-        </a>
-
-        <div class="flex items-center justify-between pt-2">
-          <LanguageSelector class="ml-4" />
+        <div class="flex flex-col gap-1">
+          <a
+            v-for="(link, index) in navLinks"
+            :key="index"
+            :href="link.href"
+            class="rounded-xl px-4 py-3 font-display text-lg font-semibold text-fg transition-colors hover:bg-white/[0.05] hover:text-acid"
+            @click="closeMenu"
+          >
+            {{ link.label }}
+          </a>
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-3">
+          <LanguageSelector />
           <Button
-            class="ml-3"
+            class="flex-1"
             @click="
               scrollToContact();
-              isMobileMenuOpen = false;
+              closeMenu();
             "
           >
             {{ t("navbar.contactButton") }}
           </Button>
         </div>
       </div>
-    </div>
+    </nav>
   </header>
 </template>

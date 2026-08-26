@@ -1,11 +1,11 @@
 {
-  "name": "Jorge Niño | Software Developer",
+  "name": "Jorge Niño | Frontend Engineer",
   "short_name": "Jorge Niño",
-  "description": "Software Developer working with remote tech startups",
+  "description": "Frontend Engineer — React, Next.js y TypeScript. Experiencias digitales escalables con diseño de producto.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F5F4F0",
-  "theme_color": "#0A2540",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
   "icons": [
     {
       "src": "/brand/icon-16.png",

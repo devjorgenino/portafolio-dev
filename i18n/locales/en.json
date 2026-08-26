@@ -1,77 +1,95 @@
 {
+  "a11y": {
+    "skipLink": "Skip to main content"
+  },
   "navbar": {
     "logo": "JN",
     "links": [
-      {
-        "href": "#about",
-        "label": "About"
-      },
-      {
-        "href": "#projects",
-        "label": "Projects"
-      },
-      {
-        "href": "#experience",
-        "label": "Experience"
-      },
-      {
-        "href": "#testimonials",
-        "label": "Testimonials"
-      }
+      { "href": "#about", "label": "About" },
+      { "href": "#projects", "label": "Projects" },
+      { "href": "#experience", "label": "Experience" },
+      { "href": "#testimonials", "label": "Testimonials" }
     ],
-    "contactButton": "Contact Me"
-  },
-  "hero": {
-    "badge": "Frontend Developer • React Specialist",
-    "title": [
-      "Crafting",
-      "digital",
-      "experiences with",
-      "precision."
-    ],
-    "description": "Hi, I'm Jorge Niño — a frontend developer specializing in React, Next.js, and TypeScript. I build scalable, performant web applications that users love.",
-    "contactButton": "Contact Me",
-    "downloadCV": "Download CV",
-    "followMe": "Follow me:",
-    "availableForWork": "Available for work",
-    "yearsExperience": "Years Exp.",
-    "technologiesTitle": "Technologies I work with",
-    "scroll": "Scroll",
-    "skills": [
-      "React",
-      "Next.js",
-      "Vue.js",
-      "Nuxt",
-      "TypeScript",
-      "Node.js",
-      "GraphQL",
-      "PostgreSQL",
-      "MongoDB",
-      "Docker",
-      "AWS",
-      "Vercel",
-      "Tailwind CSS",
-      "Prisma",
-      "Jest",
-      "Cypress",
-      "Figma",
-      "Git",
-      "GitHub Actions"
-    ]
+    "contactButton": "Let's Talk"
   },
   "language": {
+    "label": "Change language",
     "spanish": "Spanish",
     "english": "English"
   },
-  "meta": {
-    "title": "Jorge Niño - Portfolio"
+  "hero": {
+    "availability": "Available for projects",
+    "cardLabel": "Live code editor showing Jorge Niño's profile. Hover over each line to discover his skills.",
+    "code": {
+      "cardLabel": "Live code editor with Jorge Niño's profile. Hover over each line to discover his skills.",
+      "hint": "hover over each line",
+      "reveals": {
+        "file": "config file",
+        "intro": "developer, creator, detail-obsessed",
+        "name": "Jorge Niño — hi 👋",
+        "role": "interface specialist",
+        "stack": "React · Next.js · TypeScript · Nuxt",
+        "openToWork": "available for projects",
+        "years": "6+ years of experience",
+        "passion": "design and performance",
+        "end": "building the future 🚀"
+      }
+    },
+    "headline": [
+      "Crafting",
+      { "text": "digital", "style": "outline" },
+      "experiences",
+      { "text": "that", "style": "muted" },
+      { "text": "feel", "style": "italic" },
+      { "text": "like", "style": "muted" },
+      { "text": "product.", "style": "accent" }
+    ],
+    "description": "I'm Jorge Niño — a frontend engineer specialized in React, Next.js, and TypeScript. I turn complex problems into fast, accessible interfaces with an obsession for detail.",
+    "ctaWork": "View Projects",
+    "ctaCv": "Download CV",
+    "spinningText": "Frontend Engineer · React · TypeScript · ",
+    "techLabel": "Technologies I work with",
+    "scroll": "Scroll",
+    "stats": [
+      { "value": "6+", "label": "Years of experience" },
+      { "value": "20+", "label": "Projects delivered" },
+      { "value": "100%", "label": "Focus on detail" }
+    ],
+    "skills": [
+      { "name": "React", "slug": "react" },
+      { "name": "Next.js", "slug": "nextdotjs" },
+      { "name": "Vue.js", "slug": "vuedotjs" },
+      { "name": "Nuxt", "slug": "nuxt" },
+      { "name": "TypeScript", "slug": "typescript" },
+      { "name": "Node.js", "slug": "nodedotjs" },
+      { "name": "GraphQL", "slug": "graphql" },
+      { "name": "PostgreSQL", "slug": "postgresql" },
+      { "name": "MongoDB", "slug": "mongodb" },
+      { "name": "Docker", "slug": "docker" },
+      { "name": "AWS", "slug": "amazonwebservices" },
+      { "name": "Vercel", "slug": "vercel" },
+      { "name": "Tailwind CSS", "slug": "tailwindcss" },
+      { "name": "Prisma", "slug": "prisma" },
+      { "name": "Jest", "slug": "jest" },
+      { "name": "Cypress", "slug": "cypress" },
+      { "name": "Figma", "slug": "figma" },
+      { "name": "Git", "slug": "git" },
+      { "name": "GitHub Actions", "slug": "githubactions" },
+      { "name": "OpenCode", "slug": "opencode" },
+      { "name": "Claude Code", "slug": "claude" },
+      { "name": "Codex", "slug": "openai" },
+      { "name": "GitHub Copilot", "slug": "githubcopilot" }
+    ]
   },
   "about": {
-    "title": "About Me",
+    "label": "About",
     "headline": [
-      "Building the future,",
-      "one component at a time."
+      "Detail",
+      { "text": "is", "style": "italic" },
+      { "text": "design.", "style": "accent" }
     ],
+    "description": "Six years turning pixels and data into products people actually enjoy using.",
+    "roleTag": "Frontend engineer · Product design · Design systems",
     "paragraphs": [
       "I'm a passionate frontend developer with over 6 years of experience crafting digital products that make a difference. My journey started with a curiosity for how things work on the web, and it has evolved into a deep expertise in modern frontend technologies.",
       "I specialize in React, Next.js, and TypeScript, building everything from sleek landing pages to complex enterprise applications. My approach combines technical excellence with a keen eye for design and user experience.",
@@ -81,58 +99,48 @@
     "highlights": [
       {
         "title": "Clean Code",
-        "description": "Writing maintainable, scalable code that stands the test of time."
+        "description": "Maintainable, scalable code that stands the test of time."
       },
       {
         "title": "Performance",
-        "description": "Optimizing for speed and delivering lightning-fast user experiences."
+        "description": "Lightning-fast, optimized user experiences."
       },
       {
         "title": "Collaboration",
-        "description": "Working closely with teams to bring ideas to life."
+        "description": "Bringing ideas to life alongside cross-functional teams."
       },
       {
         "title": "Innovation",
-        "description": "Staying ahead with the latest technologies and best practices."
+        "description": "Always ahead with the latest technologies and best practices."
       }
     ]
   },
   "projects": {
-    "title": "Featured Work",
+    "label": "Selected Work",
     "headline": [
       "Projects that",
-      "make an impact."
+      { "text": "solve", "style": "outline" },
+      "real-world",
+      { "text": "problems.", "style": "italic" }
     ],
-    "description": "A selection of my recent work, from complex web applications to innovative tools that solve real-world problems.",
-    "viewAllButton": "View All Projects",
+    "description": "A selection of my recent work: enterprise applications, SaaS platforms, and tools that combine solid engineering with thoughtful design.",
+    "viewAllButton": "View More on GitHub",
+    "featured": "Featured",
+    "openProject": "Open project",
     "items": [
       {
         "title": "ServicePad",
         "description": "ServicePad is a SaaS ERP platform that updates, streamlines, and automates existing processes for RTO/LTO Contract Management Companies. It offers the portable building industry efficient contract administration. Unlike current competitors, we adapt to client needs as the marketplace evolves.",
         "image": "/projects/servicepad-project.png",
-        "tags": [
-          "React",
-          "Next.js",
-          "Typescript",
-          "NodeJS"
-        ],
-        "link": "https://stage.servicepad.com/auth/login",
+        "tags": ["React", "Next.js", "Typescript", "NodeJS"],
+        "link": "https://servicepad.com/",
         "github": "https://github.com/devjorgenino/sp-frontend"
       },
       {
         "title": "VitaliaGym",
         "description": "Progressive gym management app with offline sync, payment tracking, and member scheduling built with Next.js 15 PWA.",
         "image": "/projects/vitaliagym-project.png",
-        "tags": [
-          "React",
-          "AI",
-          "Next.js",
-          "Typescript",
-          "NodeJS",
-          "Tailwind",
-          "PostgreSQL",
-          "Supabase"
-        ],
+        "tags": ["React", "AI", "Next.js", "Typescript", "NodeJS", "Tailwind", "PostgreSQL", "Supabase"],
         "link": "https://vitaliagym.vercel.app/",
         "github": "https://github.com/devjorgenino/vitaliagym"
       },
@@ -140,13 +148,7 @@
         "title": "Agenda VeGa",
         "description": "A tool to replace manual scheduling (paper/Excel) with a web or mobile solution that centralizes patient, doctor, and schedule information, improving efficiency and reducing errors in medical appointment management for clinics and hospitals.",
         "image": "/projects/citasmedicas-project.png",
-        "tags": [
-          "React",
-          "AI",
-          "Python",
-          "FastAPI",
-          "PostgreSQL"
-        ],
+        "tags": ["React", "AI", "Python", "FastAPI", "PostgreSQL"],
         "link": "https://app.agendavega.com/",
         "github": "https://github.com/Randyavila/CitasMedicas"
       },
@@ -154,144 +156,84 @@
         "title": "Mily",
         "description": "Mily is an App that uses technology to bring the family together. With Mily, parents and children feel heard, breaking down the communication barriers that exist between them.",
         "image": "/projects/mily-project.png",
-        "tags": [
-          "Angular",
-          "IONIC",
-          "MongoDB",
-          "PostgreSQL",
-          "Capacitor",
-          "PHP"
-        ],
-        "link": "#",
+        "tags": ["Angular", "IONIC", "MongoDB", "PostgreSQL", "Capacitor", "PHP"],
+        "link": "https://apkpure.com/mily/com.geekhack.appmily",
         "github": "https://github.com/devjorgenino/mily-app"
       },
       {
         "title": "OpenCook",
         "description": "Your food technology brand, helping you with household or industrial processes. Our passion is keeping your life and your wallet healthy!!!",
         "image": "/projects/opencook-project.jpg",
-        "tags": [
-          "PHP",
-          "Bootstrap",
-          "MongoDB",
-          "PostgreSQL"
-        ],
+        "tags": ["PHP", "Bootstrap", "MongoDB", "PostgreSQL"],
         "link": "#",
         "github": "https://github.com/devjorgenino/membresia-opencook"
       },
       {
         "title": "Rimac",
-        "description": "Solution to a frontend technical challenge for Rimac, designed to demonstrate development skills in a simulated work environment. The main objective was to create a modern and reactive web application that met the following requirements: implementing a design provided in Figma, consuming data from a REST API, and efficiently managing application state.",
+        "description": "Solution to a frontend technical challenge for Rimac, designed to demonstrate development skills in a simulated work environment.",
         "image": "/projects/rimac-project.png",
-        "tags": [
-          "React",
-          "Typescript",
-          "SASS",
-          "Context",
-          "Tailwind",
-          "API REST"
-        ],
+        "tags": ["React", "Typescript", "SASS", "Context", "Tailwind", "API REST"],
         "link": "https://frontend-challenge-rimac-jorgenino.netlify.app/",
         "github": "https://github.com/devjorgenino/frontend-challenge-rimac"
       }
     ]
   },
   "experience": {
-    "title": "Career Journey",
+    "label": "Career",
     "headline": [
       "Experience that",
-      "speaks volumes."
+      { "text": "speaks", "style": "outline" },
+      "for",
+      { "text": "itself.", "style": "italic" }
     ],
     "description": "A timeline of my professional growth, from curious beginner to senior engineer leading teams and building products at scale.",
+    "currentTag": "Current",
     "items": [
       {
         "period": "2023 — Current",
         "role": "Team Lead",
         "company": "Servicepad",
-        "description": "Leading frontend architecture for a suite of retail products. Implemented micro-frontend architecture, reduced bundle size by 40%, and mentored a team of 5 developers.",
-        "technologies": [
-          "React",
-          "TypeScript",
-          "Next.js",
-          "GraphQL",
-          "Jest",
-          "Webpack",
-          "Docker",
-          "Kubernetes",
-          "CI/CD",
-          "Jira",
-          "Confluence",
-          "Bitbucket",
-          "Slack",
-          "Notion",
-          "Google Workspace"
-        ],
+        "description": "Leading the frontend architecture for a suite of retail SaaS products. I implemented a micro-frontends architecture that reduced bundle size by 40% and boosted team delivery speed. I mentor a team of 5 developers, establishing coding standards, technical reviews, and CI/CD flows. I work closely with product design and backend teams to define the technical roadmap, ensuring visual consistency and performance across all modules. I introduced automated testing practices (unit, integration, and E2E) that raised coverage to 85%.",
+        "technologies": ["React", "TypeScript", "Next.js", "GraphQL", "Jest", "Webpack", "Docker", "Kubernetes", "CI/CD", "Jira", "Confluence", "Bitbucket", "Slack", "Notion", "Google Workspace"],
         "current": true
       },
       {
         "period": "2021 — 2025",
         "role": "Senior Frontend Developer",
         "company": "Servicepad",
-        "description": "Built and maintained multiple React applications for enterprise clients. Introduced automated testing practices that improved code coverage to 85%.",
-        "technologies": [
-          "React",
-          "TypeScript",
-          "Next.js",
-          "Redux",
-          "Jest",
-          "Cypress",
-          "Storybook",
-          "Figma",
-          "Jira",
-          "Confluence",
-          "Bitbucket",
-          "Notion",
-          "Slack",
-          "Google Workspace",
-          "CI/CD"
-        ],
+        "description": "Built and maintained multiple React applications for enterprise clients in the retail and logistics sectors. I translated Figma designs into reusable TypeScript components, optimizing data loading and the user experience of complex dashboards. I introduced an automated testing system with Jest and Cypress, raising code coverage to 85% and reducing production bugs. I collaborated with designers and product managers to define features, bringing technical insight from the prototyping phase onward.",
+        "technologies": ["React", "TypeScript", "Next.js", "Redux", "Jest", "Cypress", "Storybook", "Figma", "Jira", "Confluence", "Bitbucket", "Notion", "Slack", "Google Workspace", "CI/CD"],
         "current": false
       },
       {
         "period": "2018 — 2021",
         "role": "Frontend Web Developer",
         "company": "Geekhack",
-        "description": "Contributed to the development of a SaaS platform from MVP to production. Collaborated with designers to implement pixel-perfect UI components.",
-        "technologies": [
-          "React",
-          "Angullar",
-          "Ionic",
-          "Trello",
-          "Jira",
-          "Confluence",
-          "Bitbucket",
-          "Postgresql",
-          "Node.js",
-          "MongoDB",
-          "AWS"
-        ],
+        "description": "Contributed to a SaaS platform from its MVP stage to production, working within a multidisciplinary team in an agile environment. I implemented pixel-perfect UI components from Figma designs using React, Angular, and Ionic for both web and mobile. I took part in the database migration from MongoDB to PostgreSQL, optimizing queries and ensuring data integrity. I collaborated with the backend team on the REST API definition and AWS service integrations, guaranteeing a smooth, consistent user experience.",
+        "technologies": ["React", "Angular", "Ionic", "Trello", "Jira", "Confluence", "Bitbucket", "Postgresql", "Node.js", "MongoDB", "AWS"],
         "current": false
       },
       {
         "period": "2017 — 2021",
         "role": "Freelance Developer",
         "company": "Self-Employed",
-        "description": "Delivered custom web solutions for small businesses and startups. Built 15+ websites and applications, handling everything from design to deployment.",
-        "technologies": [
-          "JavaScript",
-          "PHP",
-          "WordPress",
-          "MySQL"
-        ],
+        "description": "Delivered custom web solutions for more than 15 small businesses and startups, owning every project from concept to deployment and maintenance. I designed and built websites, online stores, and bespoke web applications using JavaScript, PHP, and WordPress. I worked directly with clients to understand their business needs, translate them into technical requirements, and ship functional products on budget and on time. This stage gave me a full-stack perspective on web development and strengthened my communication and project-management skills.",
+        "technologies": ["JavaScript", "PHP", "WordPress", "MySQL"],
         "current": false
       }
     ]
   },
   "testimonials": {
-    "title": "What People Say",
+    "label": "Testimonials",
     "headline": [
       "Kind words from",
-      "amazing people."
+      { "text": "the people", "style": "outline" },
+      "I've",
+      { "text": "worked with.", "style": "italic" }
     ],
+    "prev": "Previous testimonial",
+    "next": "Next testimonial",
+    "goTo": "Go to testimonial",
     "items": [
       {
         "quote": "Jorge is one of the most talented engineers I have worked with. His attention to detail and ability to translate complex requirements into elegant solutions is remarkable.",
@@ -318,7 +260,7 @@
         "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop"
       },
       {
-        "quote": "Jorge is a person who manages to focus and be extremely productive, which is of great value today. In our experience working together, I witnessed that Jorge is detail-oriented and dedicated to his work, and I fully recommend him for any project. He will do an excellent job. Additionally, he has soft skills and effective communication, making him a team player who is truly a total asset to the team due to the effective environment he generates.",
+        "quote": "Jorge is a person who manages to focus and be extremely productive, which is of great value today. In our experience working together, I witnessed that Jorge is detail-oriented and dedicated to his work, and I fully recommend him for any project.",
         "author": "Eduardo Manuel Rodriguez Lara",
         "role": "Backend Developer, Channel Payments",
         "avatar": "https://media.licdn.com/dms/image/v2/D4E03AQHfytyItDz4Xw/profile-displayphoto-shrink_100_100/profile-displayphoto-shrink_100_100/0/1685323581383?e=1768435200&v=beta&t=biNhC0tBHoykDuYqJ8Ywm1mMlWaKU_YVU1hzD17iC8g"
@@ -336,19 +278,19 @@
         "avatar": "https://media.licdn.com/dms/image/v2/D4E03AQGJHuEj0QP3FQ/profile-displayphoto-shrink_100_100/B4EZWQGPNbG0AU-/0/1741879310005?e=1768435200&v=beta&t=VC82VbBTtId6CT-sXueqKA73pgUHX_kkDQ7lgvcYNQI"
       },
       {
-        "quote": "I had the pleasure of working alongside Jorge for three years, and I can confidently say he is an exceptionally responsible and committed professional. Beyond his strong work ethic, Jorge possesses a very impressive grasp of the development stack and tremendous development skills, consistently delivering high-quality results. He's also the kind of person you can always rely on for support, always willing to lend a hand when needed. Jorge would be a valuable asset to any team.",
+        "quote": "I had the pleasure of working alongside Jorge for three years, and I can confidently say he is an exceptionally responsible and committed professional. He would be a valuable asset to any team.",
         "author": "Diego Vielma",
         "role": "Front-end Developer Ssr, Galicia Seguros",
         "avatar": "https://media.licdn.com/dms/image/v2/D5603AQHVHavRRL-fcw/profile-displayphoto-scale_100_100/B56ZtCXtUbIAAc-/0/1766345071789?e=1768435200&v=beta&t=AU096nKzLyASPZce3oYyv3HMxoNQTSiiIHt_6c9q-i4"
       },
       {
-        "quote": "I had the opportunity to collaborate with Jorge Niño in different professional contexts, and his commitment and dedication are always evident in everything he does. One of the qualities I highlight most is his ability to face challenges calmly, analyzing each situation objectively and making sound decisions even under pressure. With a solid background as a frontend developer, Jorge demonstrates not only exceptional technical mastery but also great leadership capacity. His experience is reflected in the quality of his work, his strategic approach, and his ability to guide teams toward efficient and well-founded solutions. He is, without a doubt, a reliable, analytical professional with a clear vision, qualities that make him a great contribution to any team or project.",
+        "quote": "I had the opportunity to collaborate with Jorge Niño in different professional contexts, and his commitment and dedication are always evident. He is a reliable, analytical professional with a clear vision.",
         "author": "Juan Villarroel",
         "role": "Full Stack Developer, bnka",
         "avatar": "https://media.licdn.com/dms/image/v2/D4E03AQH6MS928SQCiw/profile-displayphoto-shrink_100_100/B4EZU.OlWIGgAU-/0/1740505765700?e=1768435200&v=beta&t=vSJ4k6Z3wu8sTLsZSJP600Vb1wWopHy7k0_YQUY3PwI"
       },
       {
-        "quote": "I wholeheartedly recommend Jorge to any organization that values both technical expertise and human quality. I have had the privilege of working with him for the last four years, and I can say with total confidence that he is an exceptional front-end developer. His great command of current technologies and his user-centered approach make him an invaluable asset to any development team. What I admire most about Jorge is his collaborative spirit. He is always willing to share knowledge, support his colleagues, and contribute to collective success, even under high-pressure conditions. His adaptability is equally impressive: Jorge quickly adapts to new technologies, evolving methodologies, and changing work environments without compromising his efficiency or motivation. I truly hope he continues to thrive and take advantage of new professional opportunities: he deserves all the successes that come his way.",
+        "quote": "I wholeheartedly recommend Jorge to any organization that values both technical expertise and human quality. He is an exceptional front-end developer with a great command of current technologies.",
         "author": "Ana Hernández",
         "role": "Business Analyst, ServicePad",
         "avatar": "https://media.licdn.com/dms/image/v2/D4E35AQFYH0UBk7Jl7w/profile-framedphoto-shrink_100_100/profile-framedphoto-shrink_100_100/0/1728963461500?e=1767542400&v=beta&t=gZZphu7AEJ2I-dpfHBqT7cMzwk-LtFnGQXmPcLMEB90"
@@ -360,25 +302,25 @@
         "avatar": "https://media.licdn.com/dms/image/v2/D4E03AQE3vDSVt60bSQ/profile-displayphoto-scale_100_100/B4EZnE5ZjvIoAg-/0/1759945005949?e=1768435200&v=beta&t=s4FQjjFxyKsNZeggGk44vbTuFmcql4lcPm0neZDoeL8"
       },
       {
-        "quote": "I had the pleasure of working with Jorge at Servicepad. His talent made him stand out as a front-end development team leader for a while during a peak moment for MVP development. He has skills using node.js and typescript.",
+        "quote": "I had the pleasure of working with Jorge at Servicepad. His talent made him stand out as a front-end development team leader. He has skills using node.js and typescript.",
         "author": "Randy Avila Salazar",
         "role": "DevOps Engineer, Plexus Tech",
         "avatar": "https://media.licdn.com/dms/image/v2/D4E03AQGrpzmFENk84A/profile-displayphoto-scale_100_100/B4EZsSm9tGGQAc-/0/1765543764456?e=1768435200&v=beta&t=xbbTxcN1SnR4YuZQeA8epgg3fUCkvaxxG7ioKMO90ww"
       },
       {
-        "quote": "I have worked and studied alongside Jorge, and he has always proven to be a responsible person, with good technical judgment and ease for teamwork. He fulfills his tasks and constantly contributes to the development of projects.",
+        "quote": "I have worked and studied alongside Jorge, and he has always proven to be a responsible person, with good technical judgment and ease for teamwork.",
         "author": "Jesús Calderin",
         "role": "Front-end Developer, Alegra",
         "avatar": "https://media.licdn.com/dms/image/v2/D4E03AQHihpYkcQsSog/profile-displayphoto-shrink_100_100/B4EZVe7MACGgAU-/0/1741054329244?e=1768435200&v=beta&t=j-mhFCW55TrMKaduwzc__Muai_dHD7Oy6pnP21-Delg"
       },
       {
-        "quote": "His professionalism and technical skills truly stand out. He’s a strong frontend developer, a reliable team player, and consistently delivers high-quality work. I’m confident he’ll be a valuable addition to any development team.",
+        "quote": "His professionalism and technical skills truly stand out. He's a strong frontend developer, a reliable team player, and consistently delivers high-quality work.",
         "author": "Pedro Flores",
         "role": "Backend Developer, ServicePad",
         "avatar": "https://media.licdn.com/dms/image/v2/D4D35AQGmeSrd9_v8oQ/profile-framedphoto-shrink_100_100/B4DZgvRHp3G8Ak-/0/1753139674078?e=1767542400&v=beta&t=u8Jy05ih1XJ2n1dpqvndFn4UvvwZMT9TQhXiS2-H17Q"
       },
       {
-        "quote": "A developer with great creativity, ingenuity, and leadership with the ability to tackle complex problems in an effective and insightful way. Jorge was a team lead, and during our time working together, I was able to observe his capabilities and skills, so I can vouch for his work and responsibility. His ability to adapt and design complement each other. Without further ado, I would recommend him for any job involving leadership, creativity, or Frontend development.",
+        "quote": "A developer with great creativity, ingenuity, and leadership with the ability to tackle complex problems in an effective and insightful way.",
         "author": "Julio Moreno Yanes",
         "role": "Python Engineer, FISOTEC",
         "avatar": "https://media.licdn.com/dms/image/v2/D4E35AQFiKn2isfB0uQ/profile-framedphoto-shrink_100_100/B4EZbZZ_2jGkA0-/0/1747404193442?e=1767542400&v=beta&t=Wtr-XmrJAag5FZUUi-rlyi1FqyA1x3rORULGq6JPqow"
@@ -386,12 +328,12 @@
     ]
   },
   "contact": {
-    "title": "Get In Touch",
+    "label": "Contact",
     "headline": [
-      "Let's build",
-      "something great."
+      "Have a project",
+      { "text": "in mind?", "style": "accent" }
     ],
-    "description": "Have a project in mind? I'd love to hear about it. Send me a message and let's discuss how we can work together.",
+    "description": "Tell me about your idea and let's see how we can build something great together.",
     "form": {
       "name": "Name",
       "email": "Email",
@@ -402,6 +344,12 @@
         "name": "Your name...",
         "email": "your\\@email.com",
         "message": "Your message..."
+      },
+      "errors": {
+        "name": "Please enter your name.",
+        "email": "Please enter your email.",
+        "emailInvalid": "Please enter a valid email address.",
+        "message": "Please enter your message."
       }
     },
     "contactInfo": {
@@ -426,30 +374,21 @@
     },
     "availability": {
       "status": "Currently Available",
-      "description": "I'm currently open to new opportunities and exciting projects. Whether you need a full-time developer or a freelance consultant, let's talk!"
+      "description": "I'm open to new opportunities and exciting projects. Whether you need a full-time developer or a freelance consultant, let's talk!"
     },
     "successMessage": "Message sent successfully! I'll get back to you soon.",
     "errorMessage": "Failed to send message. Please try again later."
   },
   "footer": {
-    "copyright": "© {year} Jorge Niño. All rights reserved.",
+    "tagline": "Frontend engineer · React · Next.js · TypeScript",
+    "copyright": "© {year} Jorge Niño — Crafted with precision.",
+    "madeWith": "Designed and built from scratch",
+    "backToTop": "Back to top",
     "links": [
-      {
-        "href": "#about",
-        "label": "About"
-      },
-      {
-        "href": "#projects",
-        "label": "Projects"
-      },
-      {
-        "href": "#experience",
-        "label": "Experience"
-      },
-      {
-        "href": "#contact",
-        "label": "Contact"
-      }
+      { "href": "#about", "label": "About" },
+      { "href": "#projects", "label": "Projects" },
+      { "href": "#experience", "label": "Experience" },
+      { "href": "#contact", "label": "Contact" }
     ],
     "social": [
       {
@@ -468,5 +407,9 @@
         "label": "Twitter"
       }
     ]
+  },
+  "meta": {
+    "title": "Jorge Niño — Frontend Engineer",
+    "description": "Jorge Niño — frontend engineer specialized in React, Next.js, and TypeScript. Scalable, performant digital experiences with product-grade design."
   }
 }

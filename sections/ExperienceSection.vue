@@ -1,104 +1,101 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
+import type { ExperienceItem, WordItem } from "~/types/content";
 
 const { t } = useI18n();
 const tm = useTm();
+
+const headline = computed(
+  () => tm("experience.headline") as unknown as WordItem[]
+);
 const experiences = computed(
-  () =>
-    tm("experience.items") as unknown as {
-      period: string;
-      role: string;
-      company: string;
-      description: string;
-      technologies: string[];
-      current?: boolean;
-    }[]
+  () => tm("experience.items") as unknown as ExperienceItem[]
 );
 </script>
 
 <template>
-  <section id="experience" class="py-32 relative overflow-hidden">
+  <section
+    id="experience"
+    class="relative overflow-hidden py-24 sm:py-32"
+    aria-label="Experiencia"
+  >
     <div
-      class="absolute top-1/2 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2"
-    />
+      class="pointer-events-none absolute inset-0 overflow-hidden"
+      aria-hidden="true"
+    >
+      <div
+        class="absolute -left-1/3 bottom-1/4 h-[500px] w-[500px] rounded-full"
+        style="background: radial-gradient(circle, rgba(232,176,75,0.04), transparent 60%)"
+      />
+    </div>
 
-    <div class="container mx-auto px-6 relative z-10">
-      <!-- Section Header -->
-      <div class="max-w-3xl mb-16">
-        <span
-          class="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in"
-        >
-          {{ t("experience.title") }}
-        </span>
-        <h2
-          class="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground"
-        >
-          {{ t("experience.headline.0") }}
-          <span class="font-serif italic font-normal text-white">
-            {{ t("experience.headline.1") }}
-          </span>
-        </h2>
-        <p class="text-muted-foreground animate-fade-in animation-delay-200">
-          {{ t("experience.description") }}
-        </p>
-      </div>
+    <div class="container-site relative z-10">
+      <SectionHeading
+        index="03"
+        :label="t('experience.label')"
+        :headline="headline"
+        :description="t('experience.description')"
+      />
 
-      <!-- Timeline -->
       <div class="relative">
+        <!-- Vertical hairline -->
         <div
-          class="timeline-glow absolute left-0 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/70 via-primary/30 to-transparent md:-translate-x-1/2"
+          class="absolute left-0 top-0 h-full w-px bg-gradient-to-b from-acid/50 via-line to-transparent"
+          aria-hidden="true"
         />
 
-        <!-- Experience Items -->
-        <div class="space-y-12">
+        <div class="space-y-12 pl-8 sm:pl-12">
           <div
             v-for="(exp, idx) in experiences"
             :key="idx"
-            class="relative grid md:grid-cols-2 gap-8 animate-fade-in"
-            :style="{ animationDelay: `${(idx + 1) * 150}ms` }"
+            class="relative"
+            data-reveal
+            :style="{ '--reveal-delay': `${idx * 120}ms` }"
           >
-            <!-- Timeline Dot -->
+            <!-- Timeline dot -->
             <div
-              class="absolute left-0 md:left-1/2 top-0 w-3 h-3 bg-primary rounded-full -translate-x-1/2 ring-4 ring-background z-10"
+              class="absolute -left-[calc(1rem+1px)] top-1.5 z-10 grid h-5 w-5 place-items-center rounded-full border-2 border-acid bg-ink sm:-left-[calc(1.5rem+1px)]"
             >
-              <span
-                v-if="exp.current"
-                class="absolute inset-0 rounded-full bg-primary animate-ping opacity-75"
-              />
+              <span class="h-2 w-2 rounded-full bg-acid" />
             </div>
+            <span
+              v-if="exp.current"
+              class="animate-pulse-dot absolute -left-[calc(1rem+5px)] top-0.5 h-7 w-7 rounded-full sm:-left-[calc(1.5rem+5px)]"
+              aria-hidden="true"
+            />
 
-            <!-- Content -->
+            <!-- Card -->
             <div
-              :class="[
-                'pl-8 md:pl-0',
-                idx % 2 === 0 ? 'md:pr-16 md:text-right' : 'md:col-start-2 md:pl-16',
-              ]"
+              class="card-surface p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-card-hover sm:p-8"
             >
-              <div
-                class="glass p-6 rounded-2xl border border-primary/30 hover:border-primary/50 transition-all duration-500"
-              >
-                <span class="text-sm text-primary font-medium">
-                  {{ exp.period }}
-                </span>
-                <h3 class="text-xl font-semibold mt-2">{{ exp.role }}</h3>
-                <p class="text-muted-foreground">{{ exp.company }}</p>
-                <p class="text-sm text-muted-foreground mt-4">
-                  {{ exp.description }}
-                </p>
-                <div
-                  :class="[
-                    'flex flex-wrap gap-2 mt-4',
-                    idx % 2 === 0 ? 'md:justify-end' : '',
-                  ]"
-                >
-                  <span
-                    v-for="(tech, techIdx) in exp.technologies"
-                    :key="techIdx"
-                    class="px-3 py-1 bg-surface text-xs rounded-full text-muted-foreground"
-                  >
-                    {{ tech }}
-                  </span>
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <h3 class="font-display text-xl font-bold sm:text-2xl">
+                    {{ exp.role }}
+                  </h3>
+                  <p class="text-sm text-muted">{{ exp.company }}</p>
                 </div>
+
+                <div class="flex shrink-0 items-center gap-2">
+                  <span v-if="exp.current" class="label-mono rounded-full bg-acid-soft px-3 py-1 text-acid">
+                    {{ t("experience.currentTag") }}
+                  </span>
+                  <span class="label-mono text-faint">{{ exp.period }}</span>
+                </div>
+              </div>
+
+              <p class="mt-4 text-sm leading-relaxed text-muted">
+                {{ exp.description }}
+              </p>
+
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span
+                  v-for="(tech, techIdx) in exp.technologies"
+                  :key="techIdx"
+                  class="rounded-full border border-line bg-ink-2 px-2.5 py-1 font-mono text-[0.6rem] tracking-wide text-faint"
+                >
+                  {{ tech }}
+                </span>
               </div>
             </div>
           </div>

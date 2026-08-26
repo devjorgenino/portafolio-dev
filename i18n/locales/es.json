@@ -1,77 +1,95 @@
 {
+  "a11y": {
+    "skipLink": "Saltar al contenido principal"
+  },
   "navbar": {
     "logo": "JN",
     "links": [
-      {
-        "href": "#about",
-        "label": "Sobre mí"
-      },
-      {
-        "href": "#projects",
-        "label": "Proyectos"
-      },
-      {
-        "href": "#experience",
-        "label": "Experiencia"
-      },
-      {
-        "href": "#testimonials",
-        "label": "Testimonios"
-      }
+      { "href": "#about", "label": "Sobre mí" },
+      { "href": "#projects", "label": "Proyectos" },
+      { "href": "#experience", "label": "Experiencia" },
+      { "href": "#testimonials", "label": "Testimonios" }
     ],
-    "contactButton": "Contactarme"
-  },
-  "hero": {
-    "badge": "Desarrollador Frontend • Especialista React",
-    "title": [
-      "Creando experiencias",
-      "digitales",
-      "con",
-      "precisión."
-    ],
-    "description": "Hola, soy Jorge Niño — un desarrollador frontend especializado en React, Next.js y TypeScript. Construyo aplicaciones web escalables y de alto rendimiento que a los usuarios encantan.",
-    "contactButton": "Contactarme",
-    "downloadCV": "Descargar CV",
-    "followMe": "Sígueme:",
-    "availableForWork": "Disponible para trabajar",
-    "yearsExperience": "Años Exp.",
-    "technologiesTitle": "Tecnologías con las que trabajo",
-    "scroll": "Desplazar",
-    "skills": [
-      "React",
-      "Next.js",
-      "Vue.js",
-      "Nuxt",
-      "TypeScript",
-      "Node.js",
-      "GraphQL",
-      "PostgreSQL",
-      "MongoDB",
-      "Docker",
-      "AWS",
-      "Vercel",
-      "Tailwind CSS",
-      "Prisma",
-      "Jest",
-      "Cypress",
-      "Figma",
-      "Git",
-      "GitHub Actions"
-    ]
+    "contactButton": "Hablemos"
   },
   "language": {
+    "label": "Cambiar idioma",
     "spanish": "Español",
-    "english": "Inglés"
+    "english": "English"
   },
-  "meta": {
-    "title": "Jorge Niño - Portafolio"
+  "hero": {
+    "availability": "Disponible para proyectos",
+    "cardLabel": "Editor de código en vivo mostrando el perfil de Jorge Niño. Pasa el cursor sobre cada línea para descubrir sus skills.",
+    "code": {
+      "cardLabel": "Editor de código en vivo con el perfil de Jorge Niño. Pasa el cursor sobre cada línea para descubrir sus skills.",
+      "hint": "pasa el cursor sobre cada línea",
+      "reveals": {
+        "file": "archivo de configuración",
+        "intro": "desarrollador, creador, detallista",
+        "name": "Jorge Niño — hola 👋",
+        "role": "especialista en interfaces",
+        "stack": "React · Next.js · TypeScript · Nuxt",
+        "openToWork": "disponible para proyectos",
+        "years": "6+ años de experiencia",
+        "passion": "diseño y rendimiento",
+        "end": "construyendo el futuro 🚀"
+      }
+    },
+    "headline": [
+      "Construyo",
+      { "text": "experiencias", "style": "outline" },
+      "digitales",
+      { "text": "que", "style": "muted" },
+      { "text": "sienten", "style": "italic" },
+      { "text": "como", "style": "muted" },
+      { "text": "producto.", "style": "accent" }
+    ],
+    "description": "Soy Jorge Niño — ingeniero frontend especializado en React, Next.js y TypeScript. Convierto problemas complejos en interfaces rápidas, accesibles y con una obsesión por el detalle.",
+    "ctaWork": "Ver proyectos",
+    "ctaCv": "Descargar CV",
+    "spinningText": "Frontend Engineer · React · TypeScript · ",
+    "techLabel": "Tecnologías con las que trabajo",
+    "scroll": "Desplazar",
+    "stats": [
+      { "value": "6+", "label": "Años de experiencia" },
+      { "value": "20+", "label": "Proyectos entregados" },
+      { "value": "100%", "label": "Enfoque en el detalle" }
+    ],
+    "skills": [
+      { "name": "React", "slug": "react" },
+      { "name": "Next.js", "slug": "nextdotjs" },
+      { "name": "Vue.js", "slug": "vuedotjs" },
+      { "name": "Nuxt", "slug": "nuxt" },
+      { "name": "TypeScript", "slug": "typescript" },
+      { "name": "Node.js", "slug": "nodedotjs" },
+      { "name": "GraphQL", "slug": "graphql" },
+      { "name": "PostgreSQL", "slug": "postgresql" },
+      { "name": "MongoDB", "slug": "mongodb" },
+      { "name": "Docker", "slug": "docker" },
+      { "name": "AWS", "slug": "amazonwebservices" },
+      { "name": "Vercel", "slug": "vercel" },
+      { "name": "Tailwind CSS", "slug": "tailwindcss" },
+      { "name": "Prisma", "slug": "prisma" },
+      { "name": "Jest", "slug": "jest" },
+      { "name": "Cypress", "slug": "cypress" },
+      { "name": "Figma", "slug": "figma" },
+      { "name": "Git", "slug": "git" },
+      { "name": "GitHub Actions", "slug": "githubactions" },
+      { "name": "OpenCode", "slug": "opencode" },
+      { "name": "Claude Code", "slug": "claude" },
+      { "name": "Codex", "slug": "openai" },
+      { "name": "GitHub Copilot", "slug": "githubcopilot" }
+    ]
   },
   "about": {
-    "title": "Sobre mí",
+    "label": "Sobre mí",
     "headline": [
-      "Construyendo el futuro,",
-      "un componente a la vez."
+      "El detalle",
+      { "text": "es", "style": "italic" },
+      { "text": "diseño.", "style": "accent" }
     ],
+    "description": "Seis años convirtiendo píxeles y datos en productos que la gente disfruta usar.",
+    "roleTag": "Ingeniero frontend · Diseño de producto · Sistemas de diseño",
     "paragraphs": [
       "Soy un desarrollador frontend apasionado con más de 6 años de experiencia creando productos digitales que marcan la diferencia. Mi viaje comenzó con curiosidad por cómo funcionan las cosas en la web, y ha evolucionado hasta convertirme en un experto profundo en tecnologías frontend modernas.",
       "Me especializo en React, Next.js y TypeScript, construyendo todo desde elegantes páginas de aterrizaje hasta complejas aplicaciones empresariales. Mi enfoque combina excelencia técnica con un ojo agudo para el diseño y la experiencia del usuario.",
@@ -81,41 +99,40 @@
     "highlights": [
       {
         "title": "Código Limpio",
-        "description": "Escribiendo código mantenible y escalable que resiste el paso del tiempo."
+        "description": "Código mantenible y escalable que resiste el paso del tiempo."
       },
       {
         "title": "Rendimiento",
-        "description": "Optimizando para velocidad y entregando experiencias de usuario ultrarrápidas."
+        "description": "Experiencias ultrarrápidas, optimizadas para velocidad."
       },
       {
         "title": "Colaboración",
-        "description": "Trabajando estrechamente con equipos para dar vida a las ideas."
+        "description": "Doy vida a las ideas junto a equipos multidisciplinarios."
       },
       {
         "title": "Innovación",
-        "description": "Manteniéndose a la vanguardia con las últimas tecnologías y mejores prácticas."
+        "description": "Siempre a la vanguardia con las últimas tecnologías."
       }
     ]
   },
   "projects": {
-    "title": "Trabajo Destacado",
+    "label": "Trabajo seleccionado",
     "headline": [
       "Proyectos que",
-      "marcan la diferencia."
+      { "text": "resuelven", "style": "outline" },
+      "problemas",
+      { "text": "reales.", "style": "italic" }
     ],
-    "description": "Una selección de mi trabajo reciente, desde complejas aplicaciones web hasta herramientas innovadoras que resuelven problemas del mundo real.",
-    "viewAllButton": "Ver Todos los Proyectos",
+    "description": "Una selección de mi trabajo reciente: aplicaciones empresariales, plataformas SaaS y herramientas que combinan ingeniería sólida con diseño cuidado.",
+    "viewAllButton": "Ver más en GitHub",
+    "featured": "Destacado",
+    "openProject": "Abrir proyecto",
     "items": [
       {
         "title": "ServicePad",
         "description": "ServicePad es una plataforma ERP SaaS que actualiza, agiliza y automatiza los procesos existentes de las Compañias Gestoras de contratos RTO/LTO. Ofreciendo a la industria de construcción portátil la administración eficiente de sus contratos. A diferencia de los competidores actuales, nos adaptamos a las necesidades del cliente a medida que evoluciona el marketplace.",
         "image": "/projects/servicepad-project.png",
-        "tags": [
-          "React",
-          "Next.js",
-          "Typescript",
-          "NodeJS"
-        ],
+        "tags": ["React", "Next.js", "Typescript", "NodeJS"],
         "link": "https://servicepad.com/",
         "github": "https://github.com/devjorgenino/sp-frontend"
       },
@@ -123,16 +140,7 @@
         "title": "VitaliaGym",
         "description": "App PWA de gestión de gimnasios con sincronización offline, seguimiento de pagos y programación de miembros con Next.js 15.",
         "image": "/projects/vitaliagym-project.png",
-        "tags": [
-          "React",
-          "AI",
-          "Next.js",
-          "Typescript",
-          "NodeJS",
-          "Tailwind",
-          "PostgreSQL",
-          "Supabase"
-        ],
+        "tags": ["React", "AI", "Next.js", "Typescript", "NodeJS", "Tailwind", "PostgreSQL", "Supabase"],
         "link": "https://vitaliagym.vercel.app/",
         "github": "https://github.com/devjorgenino/vitaliagym"
       },
@@ -140,13 +148,7 @@
         "title": "Agenda VeGa",
         "description": "Herramienta para reemplazar el agendamiento manual (papel/Excel) por una solución web o móvil que centralice la información de pacientes, médicos y horarios, mejorando la eficiencia y reduciendo errores en la gestión de citas médicas para clínicas y hospitales.",
         "image": "/projects/citasmedicas-project.png",
-        "tags": [
-          "React",
-          "AI",
-          "Python",
-          "FastAPI",
-          "PostgreSQL"
-        ],
+        "tags": ["React", "AI", "Python", "FastAPI", "PostgreSQL"],
         "link": "https://app.agendavega.com/",
         "github": "https://github.com/Randyavila/CitasMedicas"
       },
@@ -154,14 +156,7 @@
         "title": "Mily",
         "description": "Mily es una App que utiliza la tecnología para unir a la familia. Con Mily los padres e hijos se sienten escuchados, rompiendo las barreras de comunicación que existen entre ellos.",
         "image": "/projects/mily-project.png",
-        "tags": [
-          "Angular",
-          "IONIC",
-          "MongoDB",
-          "PostgreSQL",
-          "Capacitor",
-          "PHP"
-        ],
+        "tags": ["Angular", "IONIC", "MongoDB", "PostgreSQL", "Capacitor", "PHP"],
         "link": "https://apkpure.com/mily/com.geekhack.appmily",
         "github": "https://github.com/devjorgenino/mily-app"
       },
@@ -169,12 +164,7 @@
         "title": "OpenCook",
         "description": "Tu marca de tecnología alimentaria, para ayudarte en los procesos del hogar o industria. Nuestra pasión es mantener saludable tu vida y tu bolsillo!!!.",
         "image": "/projects/opencook-project.jpg",
-        "tags": [
-          "PHP",
-          "Bootstrap",
-          "MongoDB",
-          "PostgreSQL"
-        ],
+        "tags": ["PHP", "Bootstrap", "MongoDB", "PostgreSQL"],
         "link": "#",
         "github": "https://github.com/devjorgenino/membresia-opencook"
       },
@@ -182,116 +172,68 @@
         "title": "Rimac",
         "description": "Solución a un desafío técnico de frontend para la empresa Rimac, diseñado para demostrar habilidades de desarrollo en un entorno de trabajo simulado. El objetivo principal fue crear una aplicación web moderna y reactiva que cumpliera con los siguientes requisitos: maquetar un diseño proporcionado en Figma, consumir datos de una API REST y gestionar el estado de la aplicación de manera eficiente.",
         "image": "/projects/rimac-project.png",
-        "tags": [
-          "React",
-          "Typescript",
-          "SASS",
-          "Context",
-          "Tailwind",
-          "API REST"
-        ],
+        "tags": ["React", "Typescript", "SASS", "Context", "Tailwind", "API REST"],
         "link": "https://frontend-challenge-rimac-jorgenino.netlify.app/",
         "github": "https://github.com/devjorgenino/frontend-challenge-rimac"
       }
     ]
   },
   "experience": {
-    "title": "Carrera Profesional",
+    "label": "Trayectoria",
     "headline": [
       "Experiencia que",
-      "habla por sí sola."
+      { "text": "habla", "style": "outline" },
+      "por",
+      { "text": "sí sola.", "style": "italic" }
     ],
     "description": "Una línea de tiempo de mi crecimiento profesional, desde principiante curioso hasta ingeniero senior liderando equipos y construyendo productos a escala.",
+    "currentTag": "Actual",
     "items": [
       {
         "period": "2023 — Actualidad",
         "role": "Lider de Equipo",
         "company": "Servicepad",
-        "description": "Liderando la arquitectura frontend para una suite de productos retail. Implementé arquitectura de micro-frontends, reduje el tamaño del bundle en 40% y mentoricé a un equipo de 5 desarrolladores.",
-        "technologies": [
-          "React",
-          "TypeScript",
-          "Next.js",
-          "GraphQL",
-          "Jest",
-          "Webpack",
-          "Docker",
-          "Kubernetes",
-          "CI/CD",
-          "Jira",
-          "Confluence",
-          "Bitbucket",
-          "Slack",
-          "Notion",
-          "Google Workspace"
-        ],
+        "description": "Lidero la arquitectura frontend para una suite de productos retail SaaS. Implementé una arquitectura de micro-frontends que redujo el tamaño del bundle en un 40% y mejoró la velocidad de desarrollo del equipo. Mentoricé a un equipo de 5 desarrolladores, estableciendo estándares de código, revisiones técnicas y flujos de CI/CD. Colaboré estrechamente con diseño de producto y backend para definir la hoja de ruta técnica, asegurando consistencia visual y rendimiento en todos los módulos. Introduje prácticas de testing automatizado (unitario, integración y E2E) que elevaron la cobertura al 85%.",
+        "technologies": ["React", "TypeScript", "Next.js", "GraphQL", "Jest", "Webpack", "Docker", "Kubernetes", "CI/CD", "Jira", "Confluence", "Bitbucket", "Slack", "Notion", "Google Workspace"],
         "current": true
       },
       {
         "period": "2021 — 2025",
         "role": "Desarrollador Frontend Senior",
         "company": "Servicepad",
-        "description": "Construí y mantuve múltiples aplicaciones React para clientes empresariales. Introduje prácticas de testing automatizado que mejoraron la cobertura de código al 85%.",
-        "technologies": [
-          "React",
-          "TypeScript",
-          "Next.js",
-          "Redux",
-          "Jest",
-          "Cypress",
-          "Storybook",
-          "Figma",
-          "Jira",
-          "Confluence",
-          "Bitbucket",
-          "Notion",
-          "Slack",
-          "Google Workspace",
-          "CI/CD"
-        ],
+        "description": "Construí y mantuve múltiples aplicaciones React para clientes empresariales del sector retail y logístico. Traduje diseños de Figma a componentes reutilizables con TypeScript, optimizando la carga de datos y la experiencia de usuario en dashboards complejos. Introduje un sistema de testing automatizado con Jest y Cypress, mejorando la cobertura de código al 85% y reduciendo los bugs en producción. Colaboré con diseñadores y product managers en la definición de funcionalidades, aportando visión técnica desde la fase de prototipado.",
+        "technologies": ["React", "TypeScript", "Next.js", "Redux", "Jest", "Cypress", "Storybook", "Figma", "Jira", "Confluence", "Bitbucket", "Notion", "Slack", "Google Workspace", "CI/CD"],
         "current": false
       },
       {
         "period": "2018 — 2021",
         "role": "Desarrollador Web Frontend",
         "company": "Geekhack",
-        "description": "Contribuí al desarrollo de una plataforma SaaS desde MVP hasta producción. Colaboré con diseñadores para implementar componentes UI píxel-perfectos.",
-        "technologies": [
-          "React",
-          "Angullar",
-          "Ionic",
-          "Trello",
-          "Jira",
-          "Confluence",
-          "Bitbucket",
-          "Postgresql",
-          "Node.js",
-          "MongoDB",
-          "AWS"
-        ],
+        "description": "Contribuí al desarrollo de una plataforma SaaS desde su fase MVP hasta producción, trabajando con un equipo multidisciplinario en un entorno ágil. Implementé componentes UI pixel-perfectos a partir de diseños de Figma, usando React, Angular e Ionic para versiones web y móvil. Participé en la migración de la base de datos de MongoDB a PostgreSQL, optimizando consultas y asegurando la integridad de los datos. Colaboré con el equipo de backend en la definición de la API REST y en la integración con servicios de AWS, garantizando una experiencia de usuario fluida y consistente.",
+        "technologies": ["React", "Angular", "Ionic", "Trello", "Jira", "Confluence", "Bitbucket", "Postgresql", "Node.js", "MongoDB", "AWS"],
         "current": false
       },
       {
         "period": "2017 — 2021",
         "role": "Desarrollador Freelance",
         "company": "Trabajador Independiente",
-        "description": "Entregué soluciones web personalizadas para pequeñas empresas y startups. Construí 15+ sitios web y aplicaciones, manejando todo desde el diseño hasta el despliegue.",
-        "technologies": [
-          "JavaScript",
-          "PHP",
-          "WordPress",
-          "MySQL"
-        ],
+        "description": "Entregué soluciones web personalizadas para más de 15 pequeños negocios y startups, manejando cada proyecto desde la conceptualización hasta el despliegue y mantenimiento. Diseñé e implementé sitios web, tiendas en línea y aplicaciones web a medida, utilizando JavaScript, PHP y WordPress. Trabajé directamente con los clientes para entender sus necesidades de negocio, traducirlas a requisitos técnicos y entregar productos funcionales dentro del presupuesto y plazo acordados. Esta etapa me dio una visión integral del desarrollo web y fortaleció mis habilidades de comunicación y gestión de proyectos.",
+        "technologies": ["JavaScript", "PHP", "WordPress", "MySQL"],
         "current": false
       }
     ]
   },
   "testimonials": {
-    "title": "Lo que dice la gente",
+    "label": "Testimonios",
     "headline": [
-      "Palabras amables de",
-      "personas increíbles."
+      "Lo que dicen",
+      { "text": "quienes", "style": "outline" },
+      "trabajaron",
+      { "text": "conmigo.", "style": "italic" }
     ],
+    "prev": "Testimonio anterior",
+    "next": "Siguiente testimonio",
+    "goTo": "Ir al testimonio",
     "items": [
       {
         "quote": "Jorge es uno de los ingenieros más talentosos con los que he trabajado. Su atención al detalle y capacidad para traducir requisitos complejos en soluciones elegantes es notable.",
@@ -386,26 +328,32 @@
     ]
   },
   "contact": {
-    "title": "Ponte en Contacto",
+    "label": "Contacto",
     "headline": [
-      "Construyamos",
-      "algo genial."
+      "¿Tienes un proyecto",
+      { "text": "en mente?", "style": "accent" }
     ],
-    "description": "¿Tienes un proyecto en mente? Me encantaría saber sobre él. Envíame un mensaje y hablemos sobre cómo podemos trabajar juntos.",
+    "description": "Cuéntame tu idea y veamos cómo podemos construir algo genial juntos.",
     "form": {
       "name": "Nombre",
       "email": "Email",
       "message": "Mensaje",
-      "sendButton": "Enviar Mensaje",
+      "sendButton": "Enviar mensaje",
       "sending": "Enviando...",
       "placeholders": {
         "name": "Tu nombre...",
         "email": "tu\\@email.com",
         "message": "Tu mensaje..."
+      },
+      "errors": {
+        "name": "Por favor, escribe tu nombre.",
+        "email": "Por favor, escribe tu email.",
+        "emailInvalid": "Por favor, escribe un email válido.",
+        "message": "Por favor, escribe tu mensaje."
       }
     },
     "contactInfo": {
-      "title": "Información de Contacto",
+      "title": "Información de contacto",
       "items": [
         {
           "label": "Email",
@@ -425,31 +373,22 @@
       ]
     },
     "availability": {
-      "status": "Actualmente Disponible",
-      "description": "Actualmente estoy abierto a nuevas oportunidades y proyectos emocionantes. Ya sea que necesites un desarrollador a tiempo completo o un consultor freelance, ¡hablemos!"
+      "status": "Actualmente disponible",
+      "description": "Abierto a nuevas oportunidades y proyectos emocionantes. Ya sea un rol a tiempo completo o una colaboración freelance, ¡hablemos!"
     },
     "successMessage": "¡Mensaje enviado con éxito! Te responderé pronto.",
-    "errorMessage": "Error al enviar el mensaje. Por favor intenta nuevamente más tarde."
+    "errorMessage": "Error al enviar el mensaje. Por favor intenta nuevamente."
   },
   "footer": {
-    "copyright": "© {year} Jorge Niño. Todos los derechos reservados.",
+    "tagline": "Ingeniero frontend · React · Next.js · TypeScript",
+    "copyright": "© {year} Jorge Niño — Hecho con precisión.",
+    "madeWith": "Diseñado y construido desde cero",
+    "backToTop": "Volver arriba",
     "links": [
-      {
-        "href": "#about",
-        "label": "Sobre mí"
-      },
-      {
-        "href": "#projects",
-        "label": "Proyectos"
-      },
-      {
-        "href": "#experience",
-        "label": "Experiencia"
-      },
-      {
-        "href": "#contact",
-        "label": "Contacto"
-      }
+      { "href": "#about", "label": "Sobre mí" },
+      { "href": "#projects", "label": "Proyectos" },
+      { "href": "#experience", "label": "Experiencia" },
+      { "href": "#contact", "label": "Contacto" }
     ],
     "social": [
       {
@@ -468,5 +407,9 @@
         "label": "Twitter"
       }
     ]
+  },
+  "meta": {
+    "title": "Jorge Niño — Frontend Engineer",
+    "description": "Jorge Niño — ingeniero frontend especializado en React, Next.js y TypeScript. Experiencias digitales escalables, rápidas y con diseño de producto."
   }
 }
