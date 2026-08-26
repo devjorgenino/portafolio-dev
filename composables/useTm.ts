@@ -11,12 +11,53 @@ import { useI18n } from "vue-i18n";
 const messageContext = createMessageContext({});
 
 /**
+ * Extracts the plain text from an intlify message AST node.
+ *
+ * The shape varies with compile options:
+ * - `{ type, source, body }` — top-level `source` (location enabled)
+ * - `{ type, start, end, loc, body: { static } }` — static text in `body.static`
+ *   (this is what @intlify/unplugin-vue-i18n emits with jit: true)
+ * - `{ type, body: { items: [...] } }` — walk text items for dynamic messages
+ */
+function extractAstText(node: Record<string, unknown>): string | undefined {
+  if (typeof node.source === "string") {
+    return node.source;
+  }
+  const body = node.body as Record<string, unknown> | undefined;
+  if (body == null || typeof body !== "object") {
+    return undefined;
+  }
+  if (typeof body.static === "string") {
+    return body.static;
+  }
+  if (Array.isArray(body.items)) {
+    let text = "";
+    for (const item of body.items) {
+      const it = item as Record<string, unknown> | null;
+      if (it == null) continue;
+      if (typeof it.value === "string") text += it.value;
+      else if (typeof it.static === "string") text += it.static;
+      else if (typeof it.source === "string") text += it.source;
+    }
+    return text || undefined;
+  }
+  return undefined;
+}
+
+/** True when `value` looks like an intlify message AST node. */
+function isAstNode(value: unknown): value is Record<string, unknown> {
+  if (value == null || typeof value !== "object") return false;
+  const record = value as Record<string, unknown>;
+  return typeof record.type === "number" && record.body != null;
+}
+
+/**
  * Unwraps a message value that may be a raw string, a compiled message
  * function, or an intlify message AST node, into a plain serializable value.
  *
  * @nuxtjs/i18n v10 precompiles locale files with @intlify/unplugin-vue-i18n
- * on the client build, so message values inside arrays/objects may be
- * compiled functions or AST nodes instead of plain strings. `tm()` returns
+ * (jit mode), so message values inside arrays/objects may be compiled
+ * functions or AST resource nodes instead of plain strings. `tm()` returns
  * them as-is, which breaks rendering (`{{ }}` stringifies them). This
  * wrapper normalizes them.
  */
@@ -37,14 +78,9 @@ function unwrap(value: unknown, seen = new WeakSet<object>()): unknown {
   }
   seen.add(value);
 
-  // intlify ResourceNode (AST): `source` holds the original message text.
-  const record = value as Record<string, unknown>;
-  if (
-    typeof record.type === "number" &&
-    typeof record.source === "string" &&
-    "body" in record
-  ) {
-    return record.source;
+  // intlify ResourceNode (AST) — extract the message text.
+  if (isAstNode(value)) {
+    return extractAstText(value) ?? value;
   }
 
   if (Array.isArray(value)) {
@@ -52,7 +88,7 @@ function unwrap(value: unknown, seen = new WeakSet<object>()): unknown {
   }
 
   const out: Record<string, unknown> = {};
-  for (const [key, val] of Object.entries(record)) {
+  for (const [key, val] of Object.entries(value as Record<string, unknown>)) {
     out[key] = unwrap(val, seen);
   }
   return out;
