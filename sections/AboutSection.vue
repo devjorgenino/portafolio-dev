@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import { Code2, Lightbulb, Rocket, Users } from "lucide-vue-next";
 import { useI18n } from "vue-i18n";
+import type { WordItem } from "~/types/content";
 
 const { t } = useI18n();
 const tm = useTm();
+
+const headline = computed(() => tm("about.headline") as unknown as WordItem[]);
+const paragraphs = computed(() => tm("about.paragraphs") as unknown as string[]);
 const highlights = computed(
   () =>
     tm("about.highlights") as unknown as {
@@ -11,67 +15,112 @@ const highlights = computed(
       description: string;
     }[]
 );
-const paragraphs = computed(
-  () => tm("about.paragraphs") as unknown as string[]
-);
+
+const icons = [Code2, Rocket, Users, Lightbulb];
 </script>
 
 <template>
-  <section id="about" class="py-32 relative overflow-hidden">
-    <div class="container mx-auto px-6 relative z-10">
-      <div class="grid lg:grid-cols-2 gap-16 items-center">
-        <!-- Left Column -->
-        <div class="space-y-8">
-          <div class="animate-fade-in">
-            <span
-              class="text-secondary-foreground text-sm font-medium tracking-wider uppercase"
-            >
-              {{ t("about.title") }}
-            </span>
-          </div>
+  <section
+    id="about"
+    class="relative overflow-hidden py-24 sm:py-32"
+    :aria-label="t('about.label')"
+  >
+    <div
+      class="pointer-events-none absolute inset-0 overflow-hidden"
+      aria-hidden="true"
+    >
+      <div
+        class="absolute -left-1/3 top-1/3 h-[500px] w-[500px] rounded-full"
+        style="background: radial-gradient(circle, rgba(232, 176, 75, 0.04), transparent 60%)"
+      />
+    </div>
 
-          <h2
-            class="text-4xl md:text-5xl font-bold leading-tight animate-fade-in animation-delay-100 text-secondary-foreground"
-          >
-            {{ t("about.headline.0") }}
-            <span class="font-serif italic font-normal text-white">
-              {{ t("about.headline.1") }}
-            </span>
-          </h2>
+    <div class="container-site relative z-10">
+      <SectionHeading
+        index="01"
+        :label="t('about.label')"
+        :headline="headline"
+        :description="t('about.description')"
+      />
+
+      <div class="grid gap-10 lg:grid-cols-5 lg:gap-14">
+        <!-- Profile + Bio -->
+        <div class="space-y-8 lg:col-span-3" data-reveal>
+          <div class="flex flex-col gap-6 sm:flex-row sm:items-center">
+            <div class="card-surface w-fit shrink-0 overflow-hidden p-2">
+              <img
+                src="/profile.png"
+                alt="Jorge Niño"
+                class="aspect-[3/4] w-40 rounded-xl object-cover sm:w-44"
+                loading="lazy"
+              />
+            </div>
+            <div class="space-y-3">
+              <p class="font-display text-3xl font-bold sm:text-4xl">
+                Jorge Niño
+              </p>
+              <p class="label-mono text-faint">
+                <span class="text-acid">Senior Frontend Engineer</span> · Software
+                Architecture · Design Systems
+              </p>
+              <p class="max-w-sm text-sm leading-relaxed text-muted">
+                {{ t("about.roleTag") }}
+              </p>
+            </div>
+          </div>
 
           <div
-            class="space-y-4 text-muted-foreground animate-fade-in animation-delay-200"
+            class="space-y-4 text-sm leading-relaxed text-muted sm:text-base"
           >
-            <p v-for="(paragraph, idx) in paragraphs" :key="idx">
-              {{ paragraph }}
-            </p>
-          </div>
-
-          <div class="glass rounded-2xl p-6 glow-border animate-fade-in animation-delay-300">
-            <p class="text-lg font-medium italic text-foreground">
-              "{{ t("about.mission") }}"
-            </p>
+            <p v-for="(p, idx) in paragraphs" :key="idx">{{ p }}</p>
           </div>
         </div>
 
-        <!-- Right Column - Highlights -->
-        <div class="grid sm:grid-cols-2 gap-6">
+        <!-- Highlights + Mission -->
+        <div class="flex flex-col gap-5 lg:col-span-2">
           <div
             v-for="(item, idx) in highlights"
             :key="idx"
-            class="glass p-6 rounded-2xl animate-fade-in"
-            :style="{ animationDelay: `${(idx + 1) * 100}ms` }"
+            class="card-surface group flex items-start gap-4 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-card-hover"
+            data-reveal
+            :style="{ '--reveal-delay': `${idx * 100}ms` }"
           >
             <div
-              class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 hover:bg-primary/20"
+              class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-acid/20 bg-acid-soft transition-transform duration-300 group-hover:scale-105"
             >
-              <Code2 v-if="idx === 0" class="w-6 h-6 text-primary" />
-              <Rocket v-else-if="idx === 1" class="w-6 h-6 text-primary" />
-              <Users v-else-if="idx === 2" class="w-6 h-6 text-primary" />
-              <Lightbulb v-else-if="idx === 3" class="w-6 h-6 text-primary" />
+              <component
+                :is="icons[idx % icons.length]"
+                class="h-5 w-5 text-acid"
+              />
             </div>
-            <h3 class="text-lg font-semibold mb-2">{{ item.title }}</h3>
-            <p class="text-sm text-muted-foreground">{{ item.description }}</p>
+            <div class="min-w-0">
+              <div class="flex items-baseline gap-2">
+                <span class="label-mono text-faint">0{{ idx + 1 }}</span>
+                <h3 class="font-display text-lg font-bold leading-tight">
+                  {{ item.title }}
+                </h3>
+              </div>
+              <p class="mt-1 text-sm leading-relaxed text-muted">
+                {{ item.description }}
+              </p>
+            </div>
+          </div>
+
+          <!-- Mission quote -->
+          <div
+            class="card-surface-strong relative p-6"
+            data-reveal
+            :style="{ '--reveal-delay': '400ms' }"
+          >
+            <span
+              class="pointer-events-none absolute -top-2 left-5 font-display text-5xl leading-none text-acid/20"
+              aria-hidden="true"
+            >"</span>
+            <p
+              class="relative text-sm font-medium italic leading-relaxed text-fg sm:text-base"
+            >
+              {{ t("about.mission") }}
+            </p>
           </div>
         </div>
       </div>
