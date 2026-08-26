@@ -9,8 +9,16 @@ export default defineNuxtConfig({
 
   modules: ["@nuxtjs/i18n", "@nuxtjs/sitemap"],
 
+  runtimeConfig: {
+    // Server-side only (never exposed to the client). Overridden via env vars:
+    // NUXT_RESEND_API_KEY, NUXT_CONTACT_FROM_EMAIL, NUXT_CONTACT_TO_EMAIL
+    resendApiKey: process.env.NUXT_RESEND_API_KEY,
+    contactFromEmail: process.env.NUXT_CONTACT_FROM_EMAIL,
+    contactToEmail: process.env.NUXT_CONTACT_TO_EMAIL,
+  },
+
   nitro: {
-    preset: "static",
+    preset: "vercel",
     prerender: {
       routes: ["/", "/en"],
       crawlLinks: true,
@@ -26,11 +34,11 @@ export default defineNuxtConfig({
     defaultLocale: "es",
     strategy: "prefix_except_default",
     detectBrowserLanguage: false,
-    baseUrl: "https://devjorgenino.github.io",
+    baseUrl: "https://jorgenino-developer.vercel.app",
   },
 
   site: {
-    url: "https://devjorgenino.github.io",
+    url: "https://jorgenino-developer.vercel.app",
     name: "Jorge Niño — Senior Frontend Engineer",
     description:
       "Portafolio de Jorge Niño, Senior Frontend Engineer especializado en React, Next.js y TypeScript. Arquitectura de software escalable, sistemas de diseño y reducción de costos con IA.",
