@@ -9,9 +9,16 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "typecheck": "vue-tsc --noEmit",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "graphify": "graphify",
+    "graphify:build": "node scripts/graphify-build.mjs",
+    "graphify:watch": "graphify watch .",
+    "graphify:query": "graphify query",
+    "graphify:studio": "graphify studio export .graphify/studio",
+    "graphify:serve": "graphify serve"
   },
   "dependencies": {
+    "@sentropic/graphify": "^0.17.1",
     "lucide-vue-next": "^1.0.0",
     "resend": "^4.7.0",
     "vue": "^3.5.41",

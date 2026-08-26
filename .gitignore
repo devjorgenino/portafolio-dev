@@ -40,3 +40,10 @@ dist-ssr
 # AI agent skills (installed via autoskills) — local only
 .agents/skills/
 skills-lock.json
+
+# Graphify knowledge graph (generated artifacts)
+# Tracked: .graphify/graph.json, .graphify/GRAPH_REPORT.md, .graphify/studio/
+# Ignored: cache, intermediate state, working files
+.graphify/cache/
+.graphify/.graphify/
+.graphify/.graphify_*.json

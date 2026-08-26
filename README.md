@@ -14,6 +14,7 @@ Portafolio personal construido con **Nuxt 4** (Vue 3 + TypeScript + Tailwind CSS
 | [@nuxtjs/sitemap](https://nuxtseo.com/nuxt-sitemap) | SEO / sitemap.xml |
 | [lucide-vue-next](https://lucide.dev) | Iconos |
 | [Resend](https://resend.com) + Vercel Serverless Functions | Formulario de contacto |
+| [Graphify](https://graphify.net) | Knowledge graph del proyecto (análisis de código) |
 
 ## Estructura
 
@@ -28,7 +29,10 @@ Portafolio personal construido con **Nuxt 4** (Vue 3 + TypeScript + Tailwind CSS
 ├── pages/index.vue          # Página principal (una sola página con anclas)
 ├── composables/             # Lógica reutilizable (useContactForm)
 ├── server/api/              # Serverless functions (proxy de correo → Resend)
-└── public/                  # Assets estáticos (imágenes, CVs, brand)
+├── public/                  # Assets estáticos (imágenes, CVs, brand)
+├── scripts/                 # Scripts de build (graphify-build.mjs)
+├── .graphify/               # Output del knowledge graph (generado por Graphify)
+└── .graphifyignore          # Exclusiones del análisis de Graphify
 ```
 
 ## Scripts
@@ -40,6 +44,64 @@ pnpm generate   # Genera sitio estático en .output/public (SSG)
 pnpm preview    # Sirve el build generado
 pnpm typecheck  # Verificación de tipos con vue-tsc
 ```
+
+## Graphify — Knowledge Graph del proyecto
+
+Este proyecto incluye [Graphify](https://graphify.net), un generador de knowledge graphs multi-modales que analiza el código, documentos e imágenes del proyecto en un grafo consultable de nodos (componentes, funciones, tipos) y aristas (llamadas, composición, relaciones).
+
+### Instalación
+
+Graphify se instaló como dependencia del proyecto (`@sentropic/graphify`). Los builds de tree-sitter también están habilitados en `pnpm-workspace.yaml`.
+
+### Comandos disponibles
+
+```bash
+pnpm graphify            # Ayuda del CLI
+pnpm graphify:build      # Genera el knowledge graph (.graphify/graph.json + reporte)
+pnpm graphify:watch      # Modo watch: regenera el grafo al detectar cambios
+pnpm graphify:query      # Consulta el grafo vía BFS (recibirás instrucciones)
+pnpm graphify:studio     # Exporta el Ontology Studio (visualización interactiva 2D/3D)
+pnpm graphify:serve      # Sirve el grafo como MCP server
+```
+
+### Outputs generados
+
+```
+.graphify/
+├── graph.json              # Grafo persistente (75+ nodos, tipos, aristas)
+├── GRAPH_REPORT.md         # Reporte de comunidades, nodos dios, gaps
+├── studio/                 # Ontology Studio (HTML estático, abre con cualquier servidor)
+│   └── studio.html         #   Visualización offline interactiva
+├── .graphify_ast.json      # Extracción AST (generada)
+├── .graphify_detect.json   # Inventario de archivos detectados
+└── cache/                  # Caché local (ignorado por git)
+```
+
+### Consultar el grafo
+
+```bash
+# Query directa por BFS (exploración del grafo)
+pnpm graphify:query -- "qué componentes usa Navbar"
+
+# Ruta más corta entre dos nodos
+graphify path "HeroSection" "ContactSection" --graph .graphify/graph.json
+
+# Explicación de un nodo
+graphify explain "LiveCodeEditor" --graph .graphify/graph.json
+
+# Resumen compacto del grafo
+graphify summary --graph .graphify/graph.json
+```
+
+### Visualización
+
+Abre el Ontology Studio sirviendo la carpeta `.graphify/studio/`:
+
+```bash
+npx serve .graphify/studio   # o cualquier servidor estático
+```
+
+Luego navega a `http://localhost:3000` para ver el grafo interactivo.
 
 ## Variables de entorno
 

@@ -1,0 +1,26 @@
+# Graphify ignore file — excludes folders from knowledge-graph extraction.
+# Syntax: one glob per line; matches are skipped recursively.
+#
+# Generated / dependency folders (never part of the codebase graph)
+node_modules
+.nuxt
+.output
+dist
+.git
+.vercel
+.pnpm-store
+.cache
+.agents
+.data
+.nitro
+
+# Graphify's own generated output
+.graphify
+
+# Local env / secrets
+.env
+.env.local
+
+# Build artifacts
+*.tsbuildinfo
+*.log
