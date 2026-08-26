@@ -3,7 +3,8 @@ import { Github, Heart, Linkedin, Twitter } from "lucide-vue-next";
 import type { Component } from "vue";
 import { useI18n } from "vue-i18n";
 
-const { t, tm } = useI18n();
+const { t } = useI18n();
+const tm = useTm();
 const currentYear = new Date().getFullYear();
 const footerLinks = computed(
   () => tm("footer.links") as unknown as { href: string; label: string }[]

@@ -9,7 +9,8 @@ import {
 } from "lucide-vue-next";
 import { useI18n } from "vue-i18n";
 
-const { t, tm } = useI18n();
+const { t } = useI18n();
+const tm = useTm();
 
 const { formData, isLoading, submitStatus, handleSubmit } = useEmailJs();
 

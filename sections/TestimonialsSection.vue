@@ -3,7 +3,8 @@ import { ChevronLeft, ChevronRight, Quote } from "lucide-vue-next";
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
 
-const { t, tm } = useI18n();
+const { t } = useI18n();
+const tm = useTm();
 const testimonials = computed(
   () =>
     tm("testimonials.items") as unknown as {

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 
-const { t, tm } = useI18n();
+const { t } = useI18n();
+const tm = useTm();
 const experiences = computed(
   () =>
     tm("experience.items") as unknown as {

@@ -3,7 +3,8 @@ import { Menu, X } from "lucide-vue-next";
 import { onMounted, onUnmounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 
-const { t, tm } = useI18n();
+const { t } = useI18n();
+const tm = useTm();
 const navLinks = computed(
   () => tm("navbar.links") as unknown as { href: string; label: string }[]
 );

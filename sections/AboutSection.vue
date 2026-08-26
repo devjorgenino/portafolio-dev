@@ -2,7 +2,8 @@
 import { Code2, Lightbulb, Rocket, Users } from "lucide-vue-next";
 import { useI18n } from "vue-i18n";
 
-const { t, tm } = useI18n();
+const { t } = useI18n();
+const tm = useTm();
 const highlights = computed(
   () =>
     tm("about.highlights") as unknown as {

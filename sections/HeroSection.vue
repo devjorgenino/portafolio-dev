@@ -9,7 +9,8 @@ import {
 } from "lucide-vue-next";
 import { useI18n } from "vue-i18n";
 
-const { t, tm, locale } = useI18n();
+const { t, locale } = useI18n();
+const tm = useTm();
 const skills = computed(() => tm("hero.skills") as unknown as string[]);
 
 const socialLinks = [
