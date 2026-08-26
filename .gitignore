@@ -24,3 +24,15 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Nuxt build
+.nuxt
+.output
+.data
+.nitro
+.cache
+*.tsbuildinfo
+
+# AI agent skills (installed via autoskills) — local only
+.agents/skills/
+skills-lock.json
